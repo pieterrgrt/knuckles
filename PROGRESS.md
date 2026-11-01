@@ -16,7 +16,12 @@ Gedaan:
     les, Oefenen (6 adaptieve oefeningen: intervallen, akkoordkwaliteit, notenlezen, toonladders/modi, progressies,
     cadensen), Instrument (akkoorden op klavier + gitaar, toonladders met notenbalk en trappen, kwintencirkel), Meer.
   - Offline: service worker + localStorage; voortgang synchroniseert per sleutel (nieuwste wint) met `/api/sync`.
-- Docker, nginx + Let's Encrypt, CI (`.github/workflows/test.yml`).
+- Docker, nginx + Let's Encrypt. Handmatig gestart met `docker compose up -d --build`.
+- **Nog geen CI en geen autodeploy**: de gh-token op de server mist de `workflow`-scope, dus de workflow staat in
+  `deploy/github-workflow-test.yml`. Na `gh auth refresh -s workflow` terugzetten naar `.github/workflows/test.yml`,
+  pushen, en als CI groen is `sudo autodeploy-aan knuckles` (regel eerst toevoegen aan `/etc/autodeploy.conf`:
+  `#knuckles|/home/claude/repos/knuckles|pieterrgrt/knuckles|http://127.0.0.1:8094/health`).
+- App-iconen gegenereerd met `scripts/iconen.py` (Chicago-blauw, plaat, rood label met ster).
 
 ## Nog niet gedaan / volgende stappen
 
