@@ -1,0 +1,96 @@
+/* Knuckles. Knipoog naar Chicago: het lichtblauw en de rode sterren van de stadsvlag, vinyl, clubflyers.
+   Rustig en leesbaar: papierkleur, één lettertype (Archivo), smal en vet voor koppen zoals op een flyer. */
+@import '@fontsource-variable/archivo/wdth.css';
+
+@font-face {
+	font-family: 'Knuckles Notatie';
+	src: url('/fonts/notatie.woff2') format('woff2');
+	font-display: block;
+}
+
+:root {
+	--font: 'Archivo Variable', system-ui, -apple-system, sans-serif;
+	--papier: #f4efe4;
+	--kaart: #fbf8f2;
+	--inkt: #1d1b18;
+	--zacht: #6b655b;
+	--lijn: #d9d1c2;
+	--lijn-sterk: #b5ab98;
+	--vlak: #e9e2d4;
+	--vlak-sterk: #ddd4c2;
+	--blauw: #2f8fc4;
+	--blauw-zacht: #b9def2;
+	--rood: #d4202f;
+	--goed: #2e8a57;
+	--fout: #c0392b;
+	--toets-wit: #fffdf8;
+	--toets-zwart: #1d1b18;
+	--vinyl: #1a1816;
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--papier: #141210;
+		--kaart: #1e1b18;
+		--inkt: #ede6d8;
+		--zacht: #a0978a;
+		--lijn: #39342e;
+		--lijn-sterk: #5a5249;
+		--vlak: #2a2622;
+		--vlak-sterk: #37322c;
+		--blauw: #5ab4e4;
+		--blauw-zacht: #2c5f7c;
+		--rood: #e8414e;
+		--goed: #3fa86c;
+		--fout: #e05a4b;
+		--toets-wit: #e9e3d6;
+		--toets-zwart: #0c0b0a;
+		--vinyl: #0b0a09;
+		color-scheme: dark;
+	}
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0;
+	background: var(--papier);
+	color: var(--inkt);
+	font-family: var(--font);
+	font-size: 17px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; }
+h1, h2, h3, .flyer {
+	font-stretch: 72%;
+	font-weight: 800;
+	letter-spacing: 0.005em;
+	line-height: 1.1;
+}
+h1 { font-size: 2rem; margin: 0.2rem 0 0.8rem; text-transform: uppercase; }
+h2 { font-size: 1.35rem; margin: 1.8rem 0 0.5rem; }
+h3 { font-size: 1.1rem; margin: 1.3rem 0 0.4rem; }
+.label { font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.72rem; font-weight: 700; color: var(--zacht); }
+
+main { max-width: 680px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 1rem) 1.1rem calc(env(safe-area-inset-bottom) + 6rem); }
+
+.kaart { background: var(--kaart); border: 1px solid var(--lijn); border-radius: 14px; padding: 1rem 1.1rem; }
+.knop-groot {
+	display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%;
+	background: var(--inkt); color: var(--papier); border: 0; border-radius: 12px; padding: 0.95rem 1rem;
+	font: inherit; font-weight: 700; font-size: 1.05rem; text-decoration: none; cursor: pointer;
+}
+.knop-groot.rood { background: var(--rood); color: #fff; }
+.knop-rand { display: inline-block; font: inherit; border: 1px solid var(--lijn-sterk); background: transparent; color: var(--inkt); border-radius: 10px; padding: 0.55rem 0.9rem; cursor: pointer; text-decoration: none; }
+
+/* lesinhoud */
+.les p, .les li { max-width: 62ch; }
+.les table { border-collapse: collapse; font-size: 0.92rem; min-width: 100%; }
+.les .tabel { overflow-x: auto; margin: 1rem 0; }
+.les th, .les td { border-bottom: 1px solid var(--lijn); padding: 0.4rem 0.6rem 0.4rem 0; text-align: left; vertical-align: top; }
+.les th { font-weight: 700; font-size: 0.8rem; color: var(--zacht); }
+.les code { background: var(--vlak); padding: 0.05rem 0.3rem; border-radius: 4px; }
+.les strong { font-weight: 700; }

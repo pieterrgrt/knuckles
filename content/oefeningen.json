@@ -1,0 +1,73 @@
+{
+  "intervallen": {
+    "titel": "Intervallen",
+    "uitleg": "Je hoort twee tonen. Welk interval is het?",
+    "niveaus": [
+      {"naam": "Kwint of octaaf", "items": ["P5", "P8"], "richting": "op"},
+      {"naam": "Plus grote terts", "items": ["M3", "P5", "P8"], "richting": "op"},
+      {"naam": "Plus kwart", "items": ["M3", "P4", "P5", "P8"], "richting": "op"},
+      {"naam": "Klein en groot", "items": ["m3", "M3", "P4", "P5", "P8"], "richting": "op"},
+      {"naam": "Secundes en sexten", "items": ["M2", "m3", "M3", "P4", "P5", "M6", "P8"], "richting": "op"},
+      {"naam": "Alles behalve tritonus", "items": ["m2", "M2", "m3", "M3", "P4", "P5", "m6", "M6", "m7", "M7", "P8"], "richting": "op"},
+      {"naam": "Alle intervallen", "items": ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"], "richting": "op"},
+      {"naam": "Ook dalend", "items": ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"], "richting": "mix"},
+      {"naam": "Samenklank", "items": ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"], "richting": "samen"}
+    ]
+  },
+  "akkoorden": {
+    "titel": "Akkoordkwaliteit",
+    "uitleg": "Je hoort een akkoord. Welke soort?",
+    "niveaus": [
+      {"naam": "Majeur of mineur", "items": ["maj", "min"]},
+      {"naam": "Plus verminderd", "items": ["maj", "min", "dim"]},
+      {"naam": "Plus overmatig", "items": ["maj", "min", "dim", "aug"]},
+      {"naam": "Septiemen: dominant en groot", "items": ["maj", "min", "7", "maj7"]},
+      {"naam": "Plus mineur-septiem", "items": ["7", "maj7", "m7", "maj", "min"]},
+      {"naam": "Alle septiemen", "items": ["7", "maj7", "m7", "m7b5", "dim7"]},
+      {"naam": "Alles, ook omkeringen", "items": ["maj", "min", "dim", "aug", "7", "maj7", "m7", "m7b5", "dim7"], "omkeringen": true}
+    ]
+  },
+  "cadensen": {
+    "titel": "Cadensen",
+    "uitleg": "Je hoort een korte frase. Hoe eindigt die?",
+    "niveaus": [
+      {"naam": "Af of open", "items": ["authentiek", "half"]},
+      {"naam": "Plus plagaal", "items": ["authentiek", "half", "plagaal"]},
+      {"naam": "Plus bedrieglijk", "items": ["authentiek", "half", "plagaal", "bedrieglijk"]},
+      {"naam": "Ook in mineur", "items": ["authentiek", "half", "plagaal", "bedrieglijk"], "mineur": true}
+    ]
+  },
+  "progressies": {
+    "titel": "Progressies",
+    "uitleg": "Je hoort vier akkoorden. Welke progressie?",
+    "niveaus": [
+      {"naam": "Twee klassiekers", "items": ["I-V-vi-IV", "I-IV-V-I"]},
+      {"naam": "Plus jaren vijftig", "items": ["I-V-vi-IV", "I-IV-V-I", "I-vi-IV-V"]},
+      {"naam": "Plus jazz", "items": ["I-V-vi-IV", "I-vi-IV-V", "ii-V-I", "I-IV-V-I"]},
+      {"naam": "Plus mineur", "items": ["I-V-vi-IV", "ii-V-I", "andalusisch", "i-VI-III-VII"]},
+      {"naam": "Alle zes", "items": ["I-V-vi-IV", "I-IV-V-I", "I-vi-IV-V", "ii-V-I", "andalusisch", "i-VI-III-VII"]}
+    ]
+  },
+  "toonladders": {
+    "titel": "Toonladders en modi",
+    "uitleg": "Je hoort een toonladder omhoog. Welke?",
+    "niveaus": [
+      {"naam": "Majeur of mineur", "items": ["majeur", "mineur"]},
+      {"naam": "Plus harmonisch mineur", "items": ["majeur", "mineur", "harmonisch"]},
+      {"naam": "Dorisch en mixolydisch", "items": ["majeur", "mineur", "dorisch", "mixolydisch"]},
+      {"naam": "Plus lydisch en frygisch", "items": ["majeur", "mineur", "dorisch", "mixolydisch", "lydisch", "frygisch"]},
+      {"naam": "Alles", "items": ["majeur", "mineur", "harmonisch", "melodisch", "dorisch", "frygisch", "lydisch", "mixolydisch", "locrisch"]}
+    ]
+  },
+  "noten": {
+    "titel": "Noten lezen",
+    "uitleg": "Welke noot staat op de balk? Tik hem aan op het klavier.",
+    "niveaus": [
+      {"naam": "G-sleutel, op de balk", "sleutel": "g", "van": "E4", "tot": "F5"},
+      {"naam": "G-sleutel, met hulplijnen", "sleutel": "g", "van": "A3", "tot": "C6"},
+      {"naam": "F-sleutel, op de balk", "sleutel": "f", "van": "G2", "tot": "A3"},
+      {"naam": "Beide sleutels", "sleutel": "beide", "van": "C2", "tot": "C6"},
+      {"naam": "Met kruisen en mollen", "sleutel": "beide", "van": "C2", "tot": "C6", "voortekens": true}
+    ]
+  }
+}

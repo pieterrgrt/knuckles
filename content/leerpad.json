@@ -1,0 +1,11 @@
+{
+  "titel": "Muziektheorie",
+  "hoofdstukken": [
+    {"id": "klank", "titel": "Klank en noten", "lessen": ["toonhoogte", "notenbalk"]},
+    {"id": "intervallen", "titel": "Intervallen", "lessen": ["intervallen"]},
+    {"id": "toonladders", "titel": "Toonladders en toonsoorten", "lessen": ["majeur", "kwintencirkel", "mineur", "modi"]},
+    {"id": "akkoorden", "titel": "Akkoorden", "lessen": ["drieklanken", "septiemakkoorden"]},
+    {"id": "harmonie", "titel": "Harmonie", "lessen": ["functies", "progressies", "cadensen", "blues", "modulatie"]},
+    {"id": "tijd", "titel": "Ritme en vorm", "lessen": ["ritme", "vorm"]}
+  ]
+}

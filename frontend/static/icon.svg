@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="132 132 760 760">
+  <defs>
+    <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc4ea"/><stop offset="1" stop-color="#2f86bd"/>
+    </linearGradient>
+    <radialGradient id="vinyl" cx=".5" cy=".42" r=".6">
+      <stop offset="0" stop-color="#2a2622"/><stop offset="1" stop-color="#121010"/>
+    </radialGradient>
+    <radialGradient id="label" cx=".42" cy=".36" r=".75">
+      <stop offset="0" stop-color="#ea3d4a"/><stop offset="1" stop-color="#b8182a"/>
+    </radialGradient>
+    <radialGradient id="glans" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="schaduw" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <circle cx="512" cy="512" r="372" fill="url(#vinyl)"/>
+  <circle cx="512" cy="512" r="318" fill="none" stroke="#3a3530" stroke-width="10"/>
+  <circle cx="512" cy="512" r="238" fill="url(#label)"/>
+  <path d="M512.00,336.00 L550.00,446.18 L664.42,424.00 L588.00,512.00 L664.42,600.00 L550.00,577.82 L512.00,688.00 L474.00,577.82 L359.58,600.00 L436.00,512.00 L359.58,424.00 L474.00,446.18Z" fill="#fbf8f2"/>
+</svg>

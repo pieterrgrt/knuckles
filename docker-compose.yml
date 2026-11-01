@@ -1,0 +1,19 @@
+# Knuckles. Alleen bereikbaar op 127.0.0.1:8094; nginx zet knuckles.regoort.me ervoor
+# (deploy/nginx/knuckles.regoort.me.conf). Raakt geen andere diensten.
+services:
+  knuckles:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      KN_COOKIE_SECURE: "1"
+    volumes:
+      - ./data:/data                          # SQLite (voortgang); staat in .gitignore
+      - ./content:/app/content:ro             # lessen aanpassen zonder nieuwe image
+    ports:
+      - "127.0.0.1:8094:8000"
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
