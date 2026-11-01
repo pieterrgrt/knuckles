@@ -1,0 +1,8 @@
+{
+  "titel": "DJ'en",
+  "hoofdstukken": [
+    {"id": "tijd", "titel": "Tellen en luisteren", "lessen": ["frases", "beatmatchen"]},
+    {"id": "klank", "titel": "Toonsoort en klank", "lessen": ["harmonisch-mixen", "eq-en-gain"]},
+    {"id": "mixen", "titel": "Mixen en sets", "lessen": ["overgangen", "set-opbouwen"]}
+  ]
+}

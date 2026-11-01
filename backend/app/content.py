@@ -1,4 +1,5 @@
-"""Lesinhoud uit /content: leerpad.json (volgorde), lessen/*.md (front matter + markdown),
+"""Lesinhoud uit /content: leerpad.json (volgorde theorie), leerpad-<naam>.json (andere paden, bv. dj),
+lessen/*.md (front matter + markdown),
 oefeningen.json (niveaus voor gehoortraining). Opnieuw ingelezen zodra een bestand verandert,
 dus na `git pull` hoeft er niets herstart te worden."""
 
@@ -46,13 +47,18 @@ def bundel(root: Path) -> dict:
             "oefening": kop.get("oefening"),
             "body": body,
         }
-    for hoofdstuk in leerpad["hoofdstukken"]:
-        for slug in hoofdstuk["lessen"]:
-            if slug not in lessen:
-                raise ValueError(f"leerpad.json noemt les '{slug}', maar die staat niet in content/lessen/")
+    paden = {"theorie": leerpad}
+    for p in sorted(root.glob("leerpad-*.json")):
+        paden[p.stem.removeprefix("leerpad-")] = json.loads(p.read_text("utf-8"))
+    for naam, pad in paden.items():
+        for hoofdstuk in pad["hoofdstukken"]:
+            for slug in hoofdstuk["lessen"]:
+                if slug not in lessen:
+                    raise ValueError(f"leerpad '{naam}' noemt les '{slug}', maar die staat niet in content/lessen/")
     oefeningen = json.loads((root / "oefeningen.json").read_text("utf-8"))
     versie = str(abs(hash(sleutel)) % 10**10)
     _cache.update(
-        sleutel=sleutel, bundel={"versie": versie, "leerpad": leerpad, "lessen": lessen, "oefeningen": oefeningen}
+        sleutel=sleutel,
+        bundel={"versie": versie, "leerpad": leerpad, "paden": paden, "lessen": lessen, "oefeningen": oefeningen},
     )
     return _cache["bundel"]

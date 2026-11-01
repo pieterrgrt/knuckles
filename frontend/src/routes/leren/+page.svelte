@@ -2,6 +2,8 @@
 	import { inhoud } from '$lib/inhoud.svelte';
 	import { lesKlaar } from '$lib/opslag.svelte';
 	import { volgendeLes } from '$lib/voortgang';
+	import { THEORIE_NAV } from '$lib/navigatie';
+	import SubNav from '$lib/ui/SubNav.svelte';
 
 	const b = $derived(inhoud.bundel);
 	const volgende = $derived(volgendeLes()?.slug);
@@ -10,6 +12,7 @@
 </script>
 
 <main>
+	<SubNav items={THEORIE_NAV} />
 	<p class="label">Leerpad · {klaar} van {aantal} lessen</p>
 	<h1>{b?.leerpad.titel ?? 'Leren'}</h1>
 	{#if b}

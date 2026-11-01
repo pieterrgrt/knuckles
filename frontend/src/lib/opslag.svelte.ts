@@ -106,6 +106,13 @@ export function telAntwoord(goed: boolean) {
 	opslag.zet(`dag:${vandaag()}`, d);
 }
 
+/** Losse punten (bv. een DJ-oefening of een bewaard woord). */
+export function punten(n: number) {
+	const d = { ...dag() };
+	d.punten += n;
+	opslag.zet(`dag:${vandaag()}`, d);
+}
+
 export function lesAf(slug: string) {
 	const d = { ...dag(), lessen: [...dag().lessen] };
 	if (!d.lessen.includes(slug)) {

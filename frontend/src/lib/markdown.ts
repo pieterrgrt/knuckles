@@ -1,7 +1,7 @@
 /* Markdown → HTML. Codeblokken met een bekende taal worden een plaatshouder voor een interactief onderdeel. */
 import { Marked } from 'marked';
 
-export const BLOKKEN = ['klavier', 'gitaar', 'notenbalk', 'speel', 'vraag', 'ritme'] as const;
+export const BLOKKEN = ['klavier', 'gitaar', 'notenbalk', 'speel', 'vraag', 'ritme', 'track'] as const;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 

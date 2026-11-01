@@ -3,6 +3,15 @@ import { inhoud, type Les } from './inhoud.svelte';
 import { lesKlaar, opslag, vandaag } from './opslag.svelte';
 import { nieuweStand, type OefenStand } from './adaptief';
 
+/** DJ-oefeningen met een eigen scherm; de Camelot-quiz gebruikt het gewone oefenscherm. */
+export const DJ_ROUTES: Record<string, string> = {
+	'dj-tempo': '/dj/tempo',
+	'dj-downbeat': '/dj/downbeat',
+	'dj-frase': '/dj/frase',
+	'dj-camelot': '/oefenen/dj-camelot'
+};
+export const DJ_OEFENINGEN = ['dj-tempo', 'dj-downbeat', 'dj-frase', 'dj-camelot'];
+
 export const OEFENVOLGORDE = ['intervallen', 'akkoorden', 'noten', 'toonladders', 'progressies', 'cadensen'];
 
 export const stand = (soort: string): OefenStand => opslag.get<OefenStand>(`oef:${soort}`, nieuweStand());

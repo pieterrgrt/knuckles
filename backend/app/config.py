@@ -20,6 +20,11 @@ class Settings:
     cookie_secure: bool
     sso_secret: str
     sso_domain: str
+    anthropic_api_key: str
+    claude_model: str
+    llm_budget_usd: float
+    kalk_url: str
+    kalk_token: str
 
 
 @lru_cache
@@ -34,4 +39,9 @@ def get_settings() -> Settings:
         cookie_secure=e("KN_COOKIE_SECURE", "0") == "1",
         sso_secret=e("KN_SSO_SECRET", ""),
         sso_domain=e("KN_SSO_DOMAIN", ""),
+        anthropic_api_key=e("ANTHROPIC_API_KEY", ""),
+        claude_model=e("KN_CLAUDE_MODEL", "") or "claude-opus-5-5",
+        llm_budget_usd=float(e("KN_LLM_BUDGET_USD", "") or 5),
+        kalk_url=e("KN_KALK_URL", "") or "https://kammer.regoort.me/api/calque/kalk/woorden",
+        kalk_token=e("KN_KALK_TOKEN", ""),
     )

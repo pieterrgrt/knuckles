@@ -2,7 +2,7 @@
 import { akkoorden, melodie, samenklank } from './audio';
 import type { Niveau } from './inhoud.svelte';
 import {
-	AKKOORDSOORTEN, CADENSEN, INTERVALLEN, PROGRESSIES, TOONLADDERS, akkoordSymbool, akkoordTonen, diatonisch, midi,
+	AKKOORDSOORTEN, CAMELOT_CODES, CADENSEN, camelotBuren, camelotToon, toonNaam, INTERVALLEN, PROGRESSIES, TOONLADDERS, akkoordSymbool, akkoordTonen, diatonisch, midi,
 	mooi, nootNaam, romeins, schud, stemAkkoord, toonladder, trappenNaarAkkoorden, willekeurig
 } from './theorie';
 
@@ -20,6 +20,8 @@ export interface Vraag {
 	sleutel?: 'g' | 'f';
 	uitleg: string;
 	juist: (antwoord: string) => boolean;
+	vraagTekst?: string; // vraag zonder geluid (bv. de Camelot-quiz)
+	naAntwoord?: (antwoord: string) => void; // geluid na het antwoord
 }
 
 const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
@@ -102,6 +104,8 @@ export function maakVraag(soort: string, niveau: Niveau, item: string): Vraag {
 		}
 		case 'noten':
 			return notenVraag(niveau);
+		case 'dj-camelot':
+			return camelotVraag(item);
 	}
 	throw new Error(`Onbekende oefening ${soort}`);
 }
@@ -126,6 +130,44 @@ function notenVraag(n: Niveau): Vraag {
 		speel: () => melodie([m], 60),
 		uitleg: `Dit is ${mooi(noot)}${andere ? ` (dezelfde toets als ${andere})` : ''}.`,
 		juist: (x) => Number(x) % 12 === m % 12
+	};
+}
+
+/** Camelot: 'buur' (code → passende code), 'code' (toonsoort → code), 'past' (toonsoort → passende toonsoort). */
+function camelotVraag(soort: string): Vraag {
+	const code = willekeurig(CAMELOT_CODES);
+	const buren = camelotBuren(code);
+	const naam = (c: string) => toonNaam(camelotToon(c));
+	const hoor = (a: string, b: string) => akkoorden([stemAkkoord(camelotToon(a)), stemAkkoord(camelotToon(b))], 60, 2);
+	const anders = (n: number, verboden: string[]) => schud(CAMELOT_CODES.filter((c) => !verboden.includes(c))).slice(0, n);
+	if (soort === 'code') {
+		const opties = schud([code, ...anders(3, [code])]);
+		return {
+			item: soort, vraagTekst: `${naam(code)} = ?`,
+			opties: opties.map((c) => ({ id: c, label: c })),
+			uitleg: `${naam(code)} is ${code}: ${code.endsWith('A') ? 'A = mineur' : 'B = majeur'}, en nummer ${code.slice(0, -1)} is de plek op de kwintencirkel (C-majeur = 8B).`,
+			juist: (x) => x === code,
+			naAntwoord: () => hoor(code, code)
+		};
+	}
+	const goed = willekeurig(buren.slice(1));
+	const opties = schud([goed, ...anders(3, buren)]);
+	const uitlegBuren = `Bij ${code} (${naam(code)}) passen ${buren.slice(1).map((c) => `${c} (${naam(c)})`).join(', ')}: één stap op het wiel, of de relatieve toonsoort.`;
+	if (soort === 'buur') {
+		return {
+			item: soort, vraagTekst: `Wat mixt goed met ${code}?`,
+			opties: opties.map((c) => ({ id: c, label: c })),
+			uitleg: uitlegBuren,
+			juist: (x) => buren.includes(x),
+			naAntwoord: (x) => hoor(code, x)
+		};
+	}
+	return {
+		item: soort, vraagTekst: `Wat mixt goed met ${naam(code)}?`,
+		opties: opties.map((c) => ({ id: c, label: naam(c) })),
+		uitleg: uitlegBuren,
+		juist: (x) => buren.includes(x),
+		naAntwoord: (x) => hoor(code, x)
 	};
 }
 

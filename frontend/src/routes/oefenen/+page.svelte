@@ -1,12 +1,15 @@
 <script lang="ts">
 	import { inhoud } from '$lib/inhoud.svelte';
 	import { OEFENVOLGORDE, stand } from '$lib/voortgang';
+	import { THEORIE_NAV } from '$lib/navigatie';
+	import SubNav from '$lib/ui/SubNav.svelte';
 
 	const b = $derived(inhoud.bundel);
 	const lijst = $derived(OEFENVOLGORDE.filter((s) => b?.oefeningen[s]).map((s) => ({ soort: s, oef: b!.oefeningen[s], st: stand(s) })));
 </script>
 
 <main>
+	<SubNav items={THEORIE_NAV} />
 	<p class="label">Gehoortraining en notenlezen</p>
 	<h1>Oefenen</h1>
 	<p class="intro">Elke oefening past zich aan: tien van de twaalf goed en je gaat een niveau omhoog. Wat je vaak mist, komt vaker terug. Alles werkt offline.</p>

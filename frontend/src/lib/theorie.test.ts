@@ -82,3 +82,23 @@ describe('metOctaven', () => {
 		expect(metOctaven(['B', 'C#', 'D#'])).toEqual(['B4', 'C#5', 'D#5']);
 	});
 });
+
+describe('camelot', () => {
+	it('codes en namen', async () => {
+		const { camelot, camelotToon, camelotBuren, camelotVan, toonNaam } = await import('./theorie');
+		expect(camelot(0, false)).toBe('8B');
+		expect(camelot(9, true)).toBe('8A');
+		expect(camelot(7, false)).toBe('9B');
+		expect(camelot(5, false)).toBe('7B');
+		expect(camelot(4, true)).toBe('9A');
+		expect(camelot(8, false)).toBe('4B');
+		expect(camelotToon('8A')).toBe('Am');
+		expect(camelotToon('3A')).toBe('Bbm');
+		expect(camelotToon('12B')).toBe('E');
+		expect(camelotVan('F#m')).toBe('11A');
+		expect(camelotBuren('12A').sort()).toEqual(['11A', '12A', '12B', '1A'].sort());
+		expect(camelotBuren('1B')).toContain('12B');
+		expect(toonNaam('Bbm')).toBe('B♭-mineur');
+		for (let pc = 0; pc < 12; pc++) for (const m of [true, false]) expect(camelotVan(camelotToon(camelot(pc, m)))).toBe(camelot(pc, m));
+	});
+});

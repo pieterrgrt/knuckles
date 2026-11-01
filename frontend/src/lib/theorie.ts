@@ -350,3 +350,40 @@ export function metOctaven(namen: string[], start = 4): string[] {
 		return `${n}${o}`;
 	});
 }
+
+// ---------- Camelot-wiel (DJ) ----------
+/** Camelot-code van een toonsoort: nummer 1–12 (positie op de kwintencirkel, C-majeur = 8B) + A (mineur) of B (majeur). */
+export function camelot(pc: number, mineur: boolean): string {
+	const majeurPc = mineur ? (pc + 3) % 12 : pc;
+	const positie = (majeurPc * 7) % 12; // C=0, G=1, D=2 …
+	return `${((positie + 7) % 12) + 1}${mineur ? 'A' : 'B'}`;
+}
+
+/** Toonsoortnaam bij een Camelot-code, met de gebruikelijke spelling ("Am", "F#", "Bbm"). */
+export function camelotToon(code: string): string {
+	const m = /^(\d{1,2})([AB])$/.exec(code);
+	if (!m) throw new Error(`Onbekende Camelot-code: ${code}`);
+	const i = (Number(m[1]) - 8 + 12) % 12;
+	return m[2] === 'A' ? KWINTENCIRKEL[i].mineur : KWINTENCIRKEL[i].majeur;
+}
+
+/** "Am" → "A-mineur", "Bb" → "B♭-majeur". */
+export function toonNaam(sym: string): string {
+	const a = parseAkkoord(sym);
+	return `${mooi(a.grond)}-${a.soort === 'min' ? 'mineur' : 'majeur'}`;
+}
+
+export function camelotVan(sym: string): string {
+	const a = parseAkkoord(sym);
+	return camelot(a.pc, a.soort === 'min');
+}
+
+/** Harmonisch passend: dezelfde code, één stap op het wiel (zelfde letter), en de relatieve toonsoort. */
+export function camelotBuren(code: string): string[] {
+	const n = Number(code.slice(0, -1));
+	const l = code.slice(-1);
+	const stap = (d: number) => `${((n - 1 + d + 12) % 12) + 1}${l}`;
+	return [code, stap(-1), stap(1), `${n}${l === 'A' ? 'B' : 'A'}`];
+}
+
+export const CAMELOT_CODES = Array.from({ length: 12 }, (_, i) => [`${i + 1}A`, `${i + 1}B`]).flat();

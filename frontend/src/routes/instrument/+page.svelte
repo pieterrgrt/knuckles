@@ -7,6 +7,8 @@
 	import Gitaar from '$lib/ui/Gitaar.svelte';
 	import Klavier from '$lib/ui/Klavier.svelte';
 	import Notenbalk from '$lib/ui/Notenbalk.svelte';
+	import { THEORIE_NAV } from '$lib/navigatie';
+	import SubNav from '$lib/ui/SubNav.svelte';
 
 	type Tab = 'akkoord' | 'ladder' | 'cirkel';
 	let tab = $state<Tab>('akkoord');
@@ -53,6 +55,7 @@
 </script>
 
 <main>
+	<SubNav items={THEORIE_NAV} />
 	<p class="label">Zien en horen</p>
 	<h1>Instrument</h1>
 	<div class="tabs" role="tablist">

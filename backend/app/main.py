@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-from . import content, db, sso
+from . import bronnen, content, db, sso, taal
 from .auth import EIGENAAR, require_user, verify_password
 from .config import get_settings
 
@@ -34,6 +34,15 @@ class Inlog(BaseModel):
 
 class Sync(BaseModel):
     items: dict = {}
+
+
+class KalkWoord(BaseModel):
+    woord: str
+    lemma: str = ""
+    betekenis: str = ""
+    taal: str | None = None
+    titel: str = ""
+    artiest: str = ""
 
 
 _pogingen: dict[str, list[float]] = {}
@@ -107,6 +116,75 @@ def create_app() -> FastAPI:
     def sync_post(body: Sync, user: str = Depends(require_user)):
         with db.verbind(s.data_dir) as con:
             return {"items": db.samenvoegen(con, user, body.items)}
+
+    # ---------- Deezer (publiek, zonder token) ----------
+    def _bron(fn, *args):
+        try:
+            with db.verbind(s.data_dir) as con:
+                return fn(con, *args)
+        except bronnen.BronFout as exc:
+            raise HTTPException(502, str(exc)) from exc
+
+    @app.get("/api/deezer/zoek")
+    def deezer_zoek(q: str = "", _: str = Depends(require_user)):
+        return {"resultaten": _bron(bronnen.zoek, q)}
+
+    @app.get("/api/deezer/track/{track_id}")
+    def deezer_track(track_id: int, _: str = Depends(require_user)):
+        return _bron(bronnen.track, track_id)
+
+    # ---------- Taal ----------
+    @app.get("/api/taal/nummer/{track_id}")
+    def taal_nummer(track_id: int, _: str = Depends(require_user)):
+        """Metadata, songtekst (uit de cache of LRCLIB), gedetecteerde taal, en de vertaling als die al bestaat."""
+        try:
+            with db.verbind(s.data_dir) as con:
+                meta = bronnen.track_meta(con, track_id)
+                lt = bronnen.songtekst(con, meta)
+                tekst = lt["tekst"]
+                det = taal.detecteer(tekst) if tekst else {"taal": None, "zekerheid": 0.0, "scores": {}}
+                vertaling = db.cache_lees(con, taal.vertaling_sleutel(s.claude_model, tekst)) if tekst else None
+        except bronnen.BronFout as exc:
+            raise HTTPException(502, str(exc)) from exc
+        return {
+            "meta": meta,
+            "regels": taal.regels(tekst) if tekst else [],
+            "instrumentaal": lt["instrumentaal"],
+            "tekst_fout": lt.get("fout"),
+            "detectie": det,
+            "vertaling": vertaling,
+            "vertalen_kan": bool(s.anthropic_api_key),
+            "kalk_kan": len(s.kalk_token) >= 24,
+        }
+
+    @app.post("/api/taal/nummer/{track_id}/vertaal")
+    def taal_vertaal(track_id: int, _: str = Depends(require_user)):
+        try:
+            with db.verbind(s.data_dir) as con:
+                meta = bronnen.track_meta(con, track_id)
+                tekst = bronnen.songtekst(con, meta)["tekst"]
+                if not tekst:
+                    raise HTTPException(404, "Geen songtekst gevonden")
+                return taal.vertaal(con, s, meta, tekst, taal.detecteer(tekst)["taal"])
+        except bronnen.BronFout as exc:
+            raise HTTPException(502, str(exc)) from exc
+        except taal.VertaalFout as exc:
+            raise HTTPException(503, str(exc)) from exc
+
+    @app.post("/api/taal/kalk")
+    def taal_kalk(body: KalkWoord, _: str = Depends(require_user)):
+        try:
+            r = taal.naar_kalk(s, body.model_dump())
+        except taal.VertaalFout as exc:
+            raise HTTPException(503, str(exc)) from exc
+        return {"ok": True, "samenvatting": r.get("samenvatting", "")}
+
+    @app.get("/api/taal/status")
+    def taal_status(_: str = Depends(require_user)):
+        with db.verbind(s.data_dir) as con:
+            uitgaven = taal.maand_uitgaven(con)
+        return {"model": s.claude_model, "uitgaven_30d": round(uitgaven, 4), "budget": s.llm_budget_usd,
+                "vertalen_kan": bool(s.anthropic_api_key), "kalk_kan": len(s.kalk_token) >= 24}
 
     static = s.static_dir
 

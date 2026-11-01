@@ -17,6 +17,15 @@ export interface Niveau {
 	van?: string;
 	tot?: string;
 	voortekens?: boolean;
+	// DJ-oefeningen
+	verschil?: number;
+	tolerantie?: number;
+	hint?: 'bekken' | 'akkoord' | 'geen';
+	teller?: 'maten' | 'tellen' | 'geen';
+}
+export interface Leerpad {
+	titel: string;
+	hoofdstukken: { id: string; titel: string; lessen: string[] }[];
 }
 export interface Oefening {
 	titel: string;
@@ -25,7 +34,8 @@ export interface Oefening {
 }
 export interface Bundel {
 	versie: string;
-	leerpad: { titel: string; hoofdstukken: { id: string; titel: string; lessen: string[] }[] };
+	leerpad: Leerpad;
+	paden?: Record<string, Leerpad>;
 	lessen: Record<string, Les>;
 	oefeningen: Record<string, Oefening>;
 }
@@ -57,10 +67,28 @@ class Inhoud {
 		}
 	}
 
-	get lessenOpVolgorde(): Les[] {
+	pad(naam = 'theorie'): Leerpad | undefined {
 		const b = this.bundel;
-		if (!b) return [];
-		return b.leerpad.hoofdstukken.flatMap((h) => h.lessen.map((s) => b.lessen[s]).filter(Boolean));
+		return b?.paden?.[naam] ?? (naam === 'theorie' ? b?.leerpad : undefined);
+	}
+
+	lessenVan(naam = 'theorie'): Les[] {
+		const b = this.bundel;
+		const p = this.pad(naam);
+		if (!b || !p) return [];
+		return p.hoofdstukken.flatMap((h) => h.lessen.map((s) => b.lessen[s]).filter(Boolean));
+	}
+
+	get lessenOpVolgorde(): Les[] {
+		return this.lessenVan('theorie');
+	}
+
+	/** In welk leerpad staat deze les? */
+	padVan(slug: string): string {
+		for (const [naam, p] of Object.entries(this.bundel?.paden ?? {})) {
+			if (p.hoofdstukken.some((h) => h.lessen.includes(slug))) return naam;
+		}
+		return 'theorie';
 	}
 }
 

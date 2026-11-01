@@ -52,6 +52,7 @@
 		sessie = { goed: sessie.goed + (juist ? 1 : 0), totaal: sessie.totaal + 1 };
 		melding = gevolg;
 		if (isNoten) vraag.speel?.();
+		vraag.naAntwoord?.(id);
 	}
 
 	function kiesNiveau(i: number) {
@@ -86,7 +87,7 @@
 </script>
 
 <main>
-	<a class="terug" href="/oefenen">‹ Oefenen</a>
+	<a class="terug" href={soort.startsWith('dj-') ? '/dj' : '/oefenen'}>‹ {soort.startsWith('dj-') ? "DJ'en" : 'Oefenen'}</a>
 	{#if oef && niveau}
 		<p class="label">Niveau {st.niveau + 1} van {oef.niveaus.length} · {niveau.naam}</p>
 		<h1>{oef.titel}</h1>
@@ -115,12 +116,13 @@
 				<Notenbalk sleutel={vraag.sleutel} noten={[vraag.noot]} groot speelbaar={antwoord !== null} markeer={antwoord === null ? null : goed ? 'goed' : 'fout'} />
 				<Klavier van={klavierBereik[0]} tot={klavierBereik[1]} labels={antwoord !== null} {markeer} onnoot={(m) => beantwoord(String(m))} />
 			{:else}
-				<div class="luister">
+				{#if vraag.vraagTekst}<p class="vraagtekst flyer">{vraag.vraagTekst}</p>{/if}
+				{#if vraag.speel}<div class="luister">
 					<button class="speel" onclick={() => vraag?.speel?.()} aria-label="Nog eens">
 						<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
 					</button>
 					{#if vraag.speelLos}<button class="knop-rand" onclick={() => vraag?.speelLos?.()}>Los na elkaar</button>{/if}
-				</div>
+				</div>{/if}
 				<div class="opties">
 					{#each vraag.opties as o (o.id)}
 						<button
@@ -133,6 +135,7 @@
 			{/if}
 
 			{#if antwoord !== null}
+				{#if vraag.naAntwoord}<button class="knop-rand nogmaals" onclick={() => antwoord && vraag?.naAntwoord?.(antwoord)}>Hoor het nog eens</button>{/if}
 				<div class="uitleg" class:juist={goed}>
 					<strong>{goed ? 'Goed.' : 'Niet goed.'}</strong> {vraag.uitleg}
 				</div>
@@ -160,6 +163,8 @@
 	.opties button:disabled { cursor: default; opacity: 0.6; }
 	.opties button.goed { background: var(--goed); border-color: var(--goed); color: #fff; opacity: 1; }
 	.opties button.fout { background: var(--fout); border-color: var(--fout); color: #fff; opacity: 1; }
+	.vraagtekst { font-size: 1.6rem; text-align: center; margin: 1.4rem 0; }
+	.nogmaals { margin-top: 0.8rem; }
 	.uitleg { margin: 1rem 0; padding: 0.8rem 1rem; border-radius: 10px; background: var(--vlak); border-left: 4px solid var(--fout); }
 	.uitleg.juist { border-left-color: var(--goed); }
 	details { margin-top: 1.2rem; color: var(--zacht); }

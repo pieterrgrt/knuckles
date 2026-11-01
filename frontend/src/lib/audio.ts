@@ -23,9 +23,29 @@ export function audio(): AudioContext {
 	return ctx;
 }
 
-function uit(): GainNode {
+// Waar nieuwe klanken heen gaan: normaal de master, binnen `naar()` een eigen kanaal (een DJ-deck).
+let doel: AudioNode | null = null;
+
+function uit(): AudioNode {
+	audio();
+	return doel ?? master!;
+}
+
+/** De masteruitgang, om eigen kanalen op aan te sluiten. */
+export function uitgang(): AudioNode {
 	audio();
 	return master!;
+}
+
+/** Alles wat `fn` laat klinken, gaat naar `node` in plaats van naar de master. */
+export function naar<T>(node: AudioNode, fn: () => T): T {
+	const vorige = doel;
+	doel = node;
+	try {
+		return fn();
+	} finally {
+		doel = vorige;
+	}
 }
 
 function registreer(n: AudioScheduledSourceNode) {
@@ -161,6 +181,29 @@ function ruisKlap(t: number, hp: number, duur: number, volume: number, band = fa
 }
 
 export const hihat = (t: number, v = 0.25) => ruisKlap(t, 7500, 0.05, v);
+export const openHihat = (t: number, v = 0.18) => ruisKlap(t, 6500, 0.22, v);
+export const bekken = (t: number, v = 0.22) => ruisKlap(t, 4500, 1.6, v);
+
+/** Synthbas: zaagtand door een laagdoorlaatfilter, kort en droog. */
+export function basToon(m: number, t: number, duur = 0.2, volume = 0.3) {
+	const c = audio();
+	const o = c.createOscillator();
+	o.type = 'sawtooth';
+	o.frequency.value = freq(m);
+	const f = c.createBiquadFilter();
+	f.type = 'lowpass';
+	f.frequency.setValueAtTime(900, t);
+	f.frequency.exponentialRampToValueAtTime(180, t + duur);
+	f.Q.value = 4;
+	const g = c.createGain();
+	g.gain.setValueAtTime(0.0001, t);
+	g.gain.exponentialRampToValueAtTime(volume, t + 0.008);
+	g.gain.exponentialRampToValueAtTime(0.0001, t + duur);
+	o.connect(f).connect(g).connect(uit());
+	o.start(t);
+	o.stop(t + duur + 0.05);
+	registreer(o);
+}
 export function clap(t: number, v = 0.5) {
 	for (const d of [0, 0.011, 0.023]) ruisKlap(t + d, 1400, d === 0.023 ? 0.18 : 0.03, v, true);
 }

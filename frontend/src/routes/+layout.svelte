@@ -57,12 +57,20 @@
 
 	const NAV = [
 		{ href: '/', label: 'Vandaag', icoon: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zm0 6a3 3 0 1 1 0 6a3 3 0 0 1 0-6z' },
-		{ href: '/leren', label: 'Leren', icoon: 'M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-2 .8V20a2 2 0 0 1 2-2h4z' },
-		{ href: '/oefenen', label: 'Oefenen', icoon: 'M3 14v-4M7 18V6M11 15V9M15 20V4M19 16V8' },
-		{ href: '/instrument', label: 'Instrument', icoon: 'M3 5h18v14H3zM8 5v9M13 5v9M18 5v9M6.5 5v5M11.5 5v5' },
+		{ href: '/leren', label: 'Theorie', icoon: 'M3 5h18v14H3zM8 5v9M13 5v9M18 5v9M6.5 5v5M11.5 5v5' },
+		{ href: '/taal', label: 'Taal', icoon: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5' },
+		{ href: '/dj', label: "DJ", icoon: 'M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0zM10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0zM18 4l3 3' },
 		{ href: '/meer', label: 'Meer', icoon: 'M5 12h.01M12 12h.01M19 12h.01' }
 	];
-	const actief = (href: string) => (href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href));
+	function sectie(pad: string): string {
+		if (pad === '/') return '/';
+		if (pad.startsWith('/dj') || pad.startsWith('/oefenen/dj-')) return '/dj';
+		if (pad.startsWith('/leren/')) return inhoud.padVan(pad.slice(7)) === 'dj' ? '/dj' : '/leren';
+		if (pad.startsWith('/leren') || pad.startsWith('/oefenen') || pad.startsWith('/instrument')) return '/leren';
+		if (pad.startsWith('/taal')) return '/taal';
+		return '/meer';
+	}
+	const actief = (href: string) => sectie(page.url.pathname) === href;
 </script>
 
 {#if fase === 'laden'}

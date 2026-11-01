@@ -9,12 +9,15 @@
 	const SYNC: Record<string, string> = { ok: 'Gesynchroniseerd', bezig: 'Bezig…', offline: 'Offline: wordt later bijgewerkt', uit: 'Niet ingelogd' };
 
 	const BINNENKORT = [
-		{ titel: 'Bibliotheek en ontdekken', uitleg: 'Je Deezer-export, profiel en aanbevelingen met uitleg.' },
+		{ titel: 'Bibliotheek en ontdekken', uitleg: 'Je Deezer-export, profiel en aanbevelingen met uitleg. Daarna staan ook al je nummers per taal klaar.' },
 		{ titel: 'Jouw nummers ontleed', uitleg: 'Toonsoort, tempo en progressie per nummer, met eerlijke onzekerheid.' },
-		{ titel: 'Taal', uitleg: 'Je Italiaanse, Franse, Duitse en Spaanse nummers met tekst en vertaling.' },
-		{ titel: 'Stijlen en componisten', uitleg: 'Stamboom van periodes en genres, en een herkenningsquiz.' },
-		{ titel: "DJ'en", uitleg: 'Frases tellen, beatmatchen op gehoor, harmonisch mixen, setplanner.' }
+		{ titel: 'Setplanner', uitleg: 'Volgordes uit je bibliotheek op toonsoort, tempo en energie (heeft de bibliotheek nodig).' },
+		{ titel: 'Stijlen en componisten', uitleg: 'Stamboom van periodes en genres, en een herkenningsquiz.' }
 	];
+	let taalStatus = $state<{ model: string; uitgaven_30d: number; budget: number; vertalen_kan: boolean; kalk_kan: boolean } | null>(null);
+	$effect(() => {
+		fetch('/api/taal/status').then((r) => (r.ok ? r.json() : null)).then((s) => (taalStatus = s)).catch(() => {});
+	});
 
 	async function uitloggen() {
 		await fetch('/api/logout', { method: 'POST' });
@@ -62,6 +65,14 @@
 			<li><strong>{m.titel}</strong><span>{m.uitleg}</span></li>
 		{/each}
 	</ul>
+
+	{#if taalStatus}
+		<h2>Vertalen</h2>
+		<p class="zacht">
+			{#if taalStatus.vertalen_kan}Model {taalStatus.model}; laatste 30 dagen ${taalStatus.uitgaven_30d.toFixed(2)} van ${taalStatus.budget.toFixed(2)} budget.{:else}Uit: geen API-sleutel op de server.{/if}
+			Kalk: {taalStatus.kalk_kan ? 'gekoppeld' : 'niet gekoppeld'}.
+		</p>
+	{/if}
 
 	<h2>Account</h2>
 	<p class="zacht">Voortgang: {SYNC[opslag.sync]}. Alles wordt eerst op dit toestel bewaard en daarna met de server samengevoegd.</p>

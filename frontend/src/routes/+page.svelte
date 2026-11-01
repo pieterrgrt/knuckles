@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { inhoud } from '$lib/inhoud.svelte';
-	import { DAGDOEL, dag, laatsteDagen, reeks } from '$lib/opslag.svelte';
+	import { DAGDOEL, dag, laatsteDagen, lesKlaar, reeks } from '$lib/opslag.svelte';
 	import { oefeningVanDeDag, stand, volgendeLes } from '$lib/voortgang';
 	import Logo from '$lib/ui/Logo.svelte';
 
 	const vandaag = $derived(dag());
 	const les = $derived(volgendeLes());
+	const djLes = $derived(inhoud.lessenVan('dj').find((l) => !lesKlaar(l.slug)));
 	const oefening = $derived(oefeningVanDeDag());
 	const oef = $derived(inhoud.bundel?.oefeningen[oefening]);
 	const dagen = $derived(laatsteDagen(14));
@@ -69,7 +70,18 @@
 			<span class="titel flyer">{les.titel}</span>
 			<span class="zacht">{les.samenvatting}</span>
 		</a>
-	{:else if inhoud.bundel}
+	{/if}
+	<div class="duo">
+		<a class="kaart klein" href={djLes ? `/leren/${djLes.slug}` : '/dj'}>
+			<span class="label">DJ'en</span>
+			<span class="flyer">{djLes ? djLes.titel : 'Mengtafel'}</span>
+		</a>
+		<a class="kaart klein" href="/taal">
+			<span class="label">Taal</span>
+			<span class="flyer">Een nummer lezen</span>
+		</a>
+	</div>
+	{#if !les && inhoud.bundel}
 		<p class="zacht">Alle lessen zijn af. Herhaal er een via <a href="/leren">Leren</a>.</p>
 	{/if}
 </main>
@@ -94,4 +106,7 @@
 	.dag span { font-size: 0.62rem; color: var(--zacht); }
 	.blok { display: flex; flex-direction: column; gap: 0.15rem; text-decoration: none; margin-bottom: 0.7rem; }
 	.titel { font-size: 1.4rem; }
+	.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+	.klein { display: flex; flex-direction: column; gap: 0.2rem; text-decoration: none; }
+	.klein .flyer { font-size: 1.1rem; }
 </style>
