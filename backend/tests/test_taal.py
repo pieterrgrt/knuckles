@@ -90,6 +90,7 @@ def test_kalk_zonder_token(client):
 def test_dj_pad_in_inhoud(client):
     b = client.get("/api/content").json()
     assert "theorie" in b["paden"]
+    assert len(b["stijlen"]["knopen"]) > 30 and b["stijlen"]["quiz"]["niveaus"]
 
 
 def test_lrclib_get_faalt_dan_zoeken(client, monkeypatch):

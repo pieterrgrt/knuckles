@@ -1,0 +1,2138 @@
+{
+ "knopen": [
+  {
+   "id": "middeleeuwen",
+   "naam": "Middeleeuwen",
+   "soort": "periode",
+   "van": 900,
+   "tot": 1400,
+   "plaats": {
+    "naam": "Parijs",
+    "lat": 48.85,
+    "lon": 2.35
+   },
+   "invloeden": [],
+   "context": "Muziek in kloosters en kathedralen: eerst eenstemmig gregoriaans, daarna de eerste meerstemmigheid in de Notre-Dame van Parijs. Ritme volgt de tekst; de toonsoorten zijn de kerkmodi.",
+   "kenmerken": {
+    "instrumenten": "Stemmen, vaak zonder begeleiding; later vedel, luit, doedelzak en draailier.",
+    "harmonie": "Kerkmodi (dorisch, frygisch …). Lege kwinten en octaven; tertsen gelden nog niet als rustpunt.",
+    "ritme": "Vrij, op het tempo van de tekst; later vaste ritmische patronen (modi).",
+    "klank": "Galmende kerkruimte, één melodielijn of een lange gehouden toon met een melodie erboven."
+   },
+   "letop": [
+    "Eén melodie zonder akkoorden eronder",
+    "Slot op een lege kwint of octaaf",
+    "Latijnse tekst"
+   ],
+   "herken": "De eenstemmige zang zonder vaste maat en de modale melodie wijzen op de middeleeuwen.",
+   "mensen": [
+    "hildegard",
+    "perotin"
+   ],
+   "voorbeelden": [
+    {
+     "zoek": "Hildegard von Bingen O vis aeternitatis",
+     "artiest": "",
+     "titel": "O vis aeternitatis",
+     "deezer": 1164662892,
+     "gevonden": "Benedictine Nuns of the Abbey of St. Hildegard Eibingen – O vis aeternitatis"
+    },
+    {
+     "zoek": "Perotin Viderunt omnes Hilliard",
+     "artiest": "Hilliard",
+     "titel": "Viderunt",
+     "deezer": 65800547,
+     "gevonden": "The Hilliard Ensemble – Viderunt omnes"
+    }
+   ]
+  },
+  {
+   "id": "renaissance",
+   "naam": "Renaissance",
+   "soort": "periode",
+   "van": 1400,
+   "tot": 1600,
+   "plaats": {
+    "naam": "Rome",
+    "lat": 41.9,
+    "lon": 12.5
+   },
+   "invloeden": [
+    "middeleeuwen"
+   ],
+   "context": "Vier tot zes gelijkwaardige stemmen die elkaar imiteren. De drieklank wordt de basis van de samenklank. Muziek klinkt in kerk en hof, en de boekdrukkunst verspreidt haar door Europa.",
+   "kenmerken": {
+    "instrumenten": "Vocale polyfonie a capella; luit, blokfluit, viola da gamba.",
+    "harmonie": "Vloeiend modaal, volle drieklanken, dissonanten netjes voorbereid en opgelost.",
+    "ritme": "Rustige, gelijkmatige pulsatie; geen sterke maatklemtoon.",
+    "klank": "Zacht en egaal: stemmen die elkaar overnemen, geen solist die eruit springt."
+   },
+   "letop": [
+    "Stemmen die elkaars melodie overnemen (imitatie)",
+    "Geen duidelijke bas met begeleiding",
+    "Gelijkmatig, zonder dramatische uitschieters"
+   ],
+   "herken": "De gelijkwaardige stemmen die elkaar imiteren, zonder baspartij die het akkoord draagt, horen bij de renaissance.",
+   "mensen": [
+    "palestrina"
+   ],
+   "voorbeelden": [
+    {
+     "zoek": "Palestrina Missa Papae Marcelli Kyrie Tallis Scholars",
+     "artiest": "Tallis Scholars",
+     "titel": "Kyrie",
+     "deezer": 895435372,
+     "gevonden": "The Tallis Scholars – Palestrina: Missa Papae Marcelli - 1c. Kyrie Eleison 2"
+    },
+    {
+     "zoek": "Josquin Ave Maria virgo serena",
+     "artiest": "",
+     "titel": "Ave Maria",
+     "deezer": 3391483431,
+     "gevonden": "VOCES8 – Josquin des Prez: Ave Maria, Virgo Serena"
+    }
+   ]
+  },
+  {
+   "id": "barok",
+   "naam": "Barok",
+   "soort": "periode",
+   "van": 1600,
+   "tot": 1750,
+   "plaats": {
+    "naam": "Leipzig",
+    "lat": 51.34,
+    "lon": 12.37
+   },
+   "invloeden": [
+    "renaissance"
+   ],
+   "context": "Contrast en beweging: solist tegenover orkest, luid tegenover zacht. Onder alles loopt de basso continuo, een baslijn met akkoorden. Majeur en mineur vervangen de kerkmodi.",
+   "kenmerken": {
+    "instrumenten": "Klavecimbel en orgel (continuo), strijkers, natuurtrompet, hobo; opera ontstaat.",
+    "harmonie": "Functionele harmonie in majeur/mineur, kwintenreeksen, sequensen, contrapunt (fuga).",
+    "ritme": "Motorisch, één tempo en één affect per deel; doorlopende achtsten of zestienden.",
+    "klank": "Klavecimbel dat ritselend meespeelt, terrasdynamiek (luid of zacht, weinig crescendo)."
+   },
+   "letop": [
+    "Klavecimbel of orgel dat akkoorden invult",
+    "Een doorlopende, motorische beweging",
+    "Een melodie die als sequens trapsgewijs herhaald wordt"
+   ],
+   "herken": "Het rammelende klavecimbel met de doorlopende continuobas en de motorische beweging wijzen op de barok.",
+   "mensen": [
+    "monteverdi",
+    "bach",
+    "handel",
+    "vivaldi"
+   ],
+   "voorbeelden": [
+    {
+     "zoek": "Bach Brandenburg Concerto 3 Allegro",
+     "artiest": "Bach",
+     "titel": "Brandenburg",
+     "deezer": 67348054,
+     "gevonden": "Berliner Philharmoniker – Brandenburg Concerto No. 3 in G Major, BWV 1048 : J.S. Bach: Brandenburg Concerto No. 3 in G Major, BWV 1048: III. Allegro"
+    },
+    {
+     "zoek": "Vivaldi Four Seasons Spring Allegro",
+     "artiest": "Vivaldi",
+     "titel": "Spring",
+     "deezer": 4182674,
+     "gevonden": "I Musici – The Four Seasons, Spring, Violin Concerto in E Major, RV 269, Op. 8 No. 1 : Vivaldi: The Four Seasons, Spring, Violin Concerto in E Major, RV 269, Op. 8 No. 1: I. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "classicisme",
+   "naam": "Classicisme",
+   "soort": "periode",
+   "van": 1750,
+   "tot": 1820,
+   "plaats": {
+    "naam": "Wenen",
+    "lat": 48.21,
+    "lon": 16.37
+   },
+   "invloeden": [
+    "barok"
+   ],
+   "context": "Helderheid en evenwicht: korte, symmetrische zinnen van vier plus vier maten. De sonatevorm wordt de standaard. Haydn, Mozart en de jonge Beethoven werkten in Wenen.",
+   "kenmerken": {
+    "instrumenten": "Strijkkwartet, symfonieorkest met houtblazers, de fortepiano verdringt het klavecimbel.",
+    "harmonie": "Eenvoudige, duidelijke harmonie (I, IV, V), langzaam harmonisch ritme, Alberti-bas.",
+    "ritme": "Regelmatige periodes, duidelijke cadensen aan het eind van elke zin.",
+    "klank": "Transparant: een melodie bovenop een lichte begeleiding; dynamiek met crescendo's."
+   },
+   "letop": [
+    "Alberti-bas: gebroken akkoorden in de linkerhand",
+    "Vraag-en-antwoordzinnen van vier maten",
+    "Duidelijke cadens aan het eind van een zin"
+   ],
+   "herken": "De Alberti-bas en de heldere periodestructuur met nette cadensen wijzen op het classicisme.",
+   "mensen": [
+    "haydn",
+    "mozart",
+    "beethoven"
+   ],
+   "voorbeelden": [
+    {
+     "zoek": "Mozart Eine kleine Nachtmusik Allegro",
+     "artiest": "Mozart",
+     "titel": "Nachtmusik",
+     "deezer": 68301402,
+     "gevonden": "Wiener Philharmoniker – Eine kleine Nachtmusik, K. 525 : Mozart: Eine kleine Nachtmusik, K. 525: I. Allegro"
+    },
+    {
+     "zoek": "Haydn Symphony 94 Surprise Andante",
+     "artiest": "Haydn",
+     "titel": "94",
+     "deezer": 68304009,
+     "gevonden": "Chambre De La Sarre – Symphonie n° 94 \"La Surprise\" en sol mineur : Haydn: Symphonie n° 94 \"La Surprise\" en sol mineur - Andante"
+    }
+   ]
+  },
+  {
+   "id": "romantiek",
+   "naam": "Romantiek",
+   "soort": "periode",
+   "van": 1820,
+   "tot": 1900,
+   "plaats": {
+    "naam": "Parijs",
+    "lat": 48.85,
+    "lon": 2.35
+   },
+   "invloeden": [
+    "classicisme"
+   ],
+   "context": "Gevoel en verhaal staan voorop. Melodieën worden langer, harmonie kleurrijker en het orkest groter. De virtuoze solist en de nationale stijl (Chopin, Dvořák, Grieg) komen op.",
+   "kenmerken": {
+    "instrumenten": "Groot orkest met koperblazers, de moderne vleugel, het lied met piano.",
+    "harmonie": "Chromatiek, verminderde en septiemakkoorden, onverwachte modulaties, uitgestelde oplossingen.",
+    "ritme": "Rubato: het tempo ademt mee met de expressie.",
+    "klank": "Vol en warm, met grote dynamische golven en pedaal op de piano."
+   },
+   "letop": [
+    "Rubato: het tempo rekt en versnelt",
+    "Rijke, chromatische akkoorden",
+    "Lange, zingende melodie met dramatische opbouw"
+   ],
+   "herken": "Het vrije rubato, de chromatische harmonie en de grote expressieve golven horen bij de romantiek.",
+   "mensen": [
+    "beethoven",
+    "schubert",
+    "chopin",
+    "wagner",
+    "brahms"
+   ],
+   "voorbeelden": [
+    {
+     "zoek": "Chopin Nocturne Op 9 No 2 Rubinstein",
+     "artiest": "Rubinstein",
+     "titel": "Nocturne",
+     "deezer": 66682153,
+     "gevonden": "Arthur Rubinstein – Chopin: Nocturne No. 2 in E-Flat Major, Op. 9 No. 2"
+    },
+    {
+     "zoek": "Wagner Tristan und Isolde Prelude",
+     "artiest": "Wagner",
+     "titel": "Tristan",
+     "deezer": 2877225462,
+     "gevonden": "Staatskapelle Dresden – Tristan und Isolde, Act I : Wagner: Tristan und Isolde, Act I: Prelude"
+    }
+   ]
+  },
+  {
+   "id": "impressionisme",
+   "naam": "Impressionisme",
+   "soort": "periode",
+   "van": 1890,
+   "tot": 1930,
+   "plaats": {
+    "naam": "Parijs",
+    "lat": 48.85,
+    "lon": 2.35
+   },
+   "invloeden": [
+    "romantiek"
+   ],
+   "context": "Klankkleur en sfeer in plaats van ontwikkeling. Akkoorden staan op zichzelf, als kleurvlekken; ze hoeven nergens heen. Debussy en Ravel lieten zich inspireren door Javaanse gamelan en oude modi.",
+   "kenmerken": {
+    "instrumenten": "Piano met veel pedaal, harp, fluit, gedempte strijkers.",
+    "harmonie": "Hele-toonsladder, pentatoniek, parallelle akkoorden, septiem- en noonakkoorden zonder oplossing.",
+    "ritme": "Vaag, zwevend; de maat is vaak nauwelijks te voelen.",
+    "klank": "Wazig en glinsterend, alsof je door mist kijkt."
+   },
+   "letop": [
+    "Akkoorden die parallel verschuiven",
+    "Geen duidelijke toonsoort of cadens",
+    "Hele-toonsladder of pentatoniek"
+   ],
+   "herken": "De zwevende akkoorden zonder richting en de hele-toonsladder wijzen op het impressionisme.",
+   "mensen": [
+    "debussy",
+    "ravel"
+   ],
+   "voorbeelden": [
+    {
+     "zoek": "Seong-Jin Cho Debussy Clair de lune",
+     "artiest": "Cho",
+     "titel": "Clair de lune",
+     "deezer": 427221132,
+     "gevonden": "Seong-Jin Cho – Suite bergamasque, CD 82 : Debussy: Suite bergamasque, CD 82: III. Clair de lune"
+    },
+    {
+     "zoek": "Ravel Pavane pour une infante defunte",
+     "artiest": "Ravel",
+     "titel": "Pavane",
+     "deezer": 117224292,
+     "gevonden": "Bertrand Chamayou – Ravel: Pavane pour une infante défunte, M. 19"
+    }
+   ]
+  },
+  {
+   "id": "modernisme",
+   "naam": "Modernisme",
+   "soort": "periode",
+   "van": 1908,
+   "tot": 1970,
+   "plaats": {
+    "naam": "Wenen",
+    "lat": 48.21,
+    "lon": 16.37
+   },
+   "invloeden": [
+    "romantiek",
+    "impressionisme"
+   ],
+   "context": "Breuk met de tonaliteit. Schönberg schrijft atonaal en later twaalftoons, Stravinsky maakt ritme tot hoofdzaak, Bartók gebruikt volksmuziek als bouwstof.",
+   "kenmerken": {
+    "instrumenten": "Alles mag: groot orkest, kleine ensembles, ongewone speeltechnieken, slagwerk.",
+    "harmonie": "Atonaal of twaalftoons, scherpe dissonanten, polytonaliteit.",
+    "ritme": "Wisselende maatsoorten, onregelmatige accenten, ostinato's.",
+    "klank": "Hoekig en onvoorspelbaar; geen 'thuis' om naar terug te keren."
+   },
+   "letop": [
+    "Geen toonsoort te horen",
+    "Scherpe, onopgeloste dissonanten",
+    "Accenten op onverwachte plekken"
+   ],
+   "herken": "Het ontbreken van een toonsoort en de onregelmatige accenten wijzen op het modernisme.",
+   "mensen": [
+    "stravinsky"
+   ],
+   "voorbeelden": [
+    {
+     "zoek": "Stravinsky Rite of Spring Augurs of Spring",
+     "artiest": "Stravinsky",
+     "titel": "Augurs",
+     "deezer": 2377591145,
+     "gevonden": "Leif Ove Andsnes – Stravinsky: The Rite of Spring, K015 (Version for 2 Pianos), Pt. 1: II. The Augurs of Spring"
+    },
+    {
+     "zoek": "Bartok Concerto for Orchestra Elegia",
+     "artiest": "Bart",
+     "titel": "Concerto",
+     "deezer": 3344842,
+     "gevonden": "Oslo Philharmonic Orchestra – Bartók: Concerto for Orchestra, Sz. 116: III. Elegia. Andante non troppo"
+    }
+   ]
+  },
+  {
+   "id": "minimal",
+   "naam": "Minimal music",
+   "soort": "periode",
+   "van": 1964,
+   "tot": 2000,
+   "plaats": {
+    "naam": "New York",
+    "lat": 40.71,
+    "lon": -74.0
+   },
+   "invloeden": [
+    "modernisme"
+   ],
+   "context": "Een reactie op het moeilijke modernisme: korte patronen die eindeloos herhaald worden en heel langzaam veranderen. Steve Reich en Philip Glass in New York; later invloedrijk op techno en ambient.",
+   "kenmerken": {
+    "instrumenten": "Versterkte ensembles, marimba, piano's, orgel, stemmen, bandrecorders.",
+    "harmonie": "Tonaal of modaal, weinig akkoordwisselingen; harmonie verschuift heel geleidelijk.",
+    "ritme": "Strakke, pulserende herhaling; faseverschuiving tussen gelijke patronen.",
+    "klank": "Hypnotisch: je hoort het patroon pas veranderen als het al gebeurd is."
+   },
+   "letop": [
+    "Een kort patroon dat steeds herhaald wordt",
+    "Kleine veranderingen over lange tijd",
+    "Strakke, constante puls"
+   ],
+   "herken": "De eindeloze herhaling van een kort patroon met minieme veranderingen is minimal music.",
+   "mensen": [
+    "reich",
+    "part"
+   ],
+   "voorbeelden": [
+    {
+     "zoek": "Steve Reich Music for 18 Musicians Pulses",
+     "artiest": "Reich",
+     "titel": "Pulses",
+     "deezer": 3924147,
+     "gevonden": "Steve Reich and Musicians – Music for 18 Musicians: Pulses"
+    },
+    {
+     "zoek": "Philip Glass Glassworks Opening",
+     "artiest": "Glass",
+     "titel": "Opening",
+     "deezer": 1130249,
+     "gevonden": "Philip Glass – Glassworks: I. Opening"
+    }
+   ]
+  },
+  {
+   "id": "hildegard",
+   "naam": "Hildegard von Bingen",
+   "soort": "componist",
+   "van": 1098,
+   "tot": 1179,
+   "plaats": {
+    "naam": "Bingen am Rhein",
+    "lat": 49.97,
+    "lon": 7.9
+   },
+   "invloeden": [],
+   "context": "Abdis, mystica en een van de eerste componisten die we bij naam kennen. Haar gezangen hebben een opvallend groot bereik en zwierige melodieën.",
+   "kenmerken": {
+    "instrumenten": "Eenstemmige vrouwenstemmen, soms met bourdon.",
+    "harmonie": "Modaal, melodieën die tot ver boven de grondtoon reiken.",
+    "ritme": "Vrij, op de tekst.",
+    "klank": "Zwevend en helder."
+   },
+   "letop": [
+    "Grote sprongen omhoog in de melodie",
+    "Eén stem of unisono koor"
+   ],
+   "herken": "De eenstemmige, ver uitreikende melodie zonder maat is typisch voor Hildegard von Bingen.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Hildegard von Bingen O vis aeternitatis",
+     "artiest": "",
+     "titel": "O vis aeternitatis",
+     "deezer": 1164662892,
+     "gevonden": "Benedictine Nuns of the Abbey of St. Hildegard Eibingen – O vis aeternitatis"
+    }
+   ]
+  },
+  {
+   "id": "perotin",
+   "naam": "Pérotin",
+   "soort": "componist",
+   "van": 1160,
+   "tot": 1230,
+   "plaats": {
+    "naam": "Parijs",
+    "lat": 48.85,
+    "lon": 2.35
+   },
+   "invloeden": [
+    "hildegard"
+   ],
+   "context": "Componist van de Notre-Dameschool. Liet drie en vier stemmen boven een heel lang uitgerekte grondmelodie dansen: de vroegste grote meerstemmigheid.",
+   "kenmerken": {
+    "instrumenten": "Mannenstemmen.",
+    "harmonie": "Kwinten en octaven als rustpunt, scherpe wrijvingen onderweg.",
+    "ritme": "Herhaalde ritmische patronen (lang-kort).",
+    "klank": "Gehouden bastoon met wiegende stemmen erboven."
+   },
+   "letop": [
+    "Een heel lang aangehouden lage toon",
+    "Wiegend lang-kortritme in de hoge stemmen"
+   ],
+   "herken": "De eindeloos gehouden lage toon met dansende stemmen erboven is Notre-Dame-polyfonie van Pérotin.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Perotin Viderunt omnes Hilliard",
+     "artiest": "Hilliard",
+     "titel": "Viderunt",
+     "deezer": 65800547,
+     "gevonden": "The Hilliard Ensemble – Viderunt omnes"
+    }
+   ]
+  },
+  {
+   "id": "palestrina",
+   "naam": "Giovanni Pierluigi da Palestrina",
+   "soort": "componist",
+   "van": 1525,
+   "tot": 1594,
+   "plaats": {
+    "naam": "Rome",
+    "lat": 41.9,
+    "lon": 12.5
+   },
+   "invloeden": [
+    "renaissance"
+   ],
+   "context": "Kapelmeester in Rome. Zijn missen gelden als het ideaal van zuivere, verstaanbare polyfonie.",
+   "kenmerken": {
+    "instrumenten": "A-capellakoor.",
+    "harmonie": "Volle drieklanken, zorgvuldig behandelde dissonanten.",
+    "ritme": "Rustig vloeiend.",
+    "klank": "Egaal en sereen."
+   },
+   "letop": [
+    "Vloeiende stemmen die nooit botsen",
+    "Geen begeleiding"
+   ],
+   "herken": "De serene, perfect uitgebalanceerde koorpolyfonie wijst op Palestrina.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Palestrina Missa Papae Marcelli Kyrie Tallis Scholars",
+     "artiest": "Tallis Scholars",
+     "titel": "Kyrie",
+     "deezer": 895435372,
+     "gevonden": "The Tallis Scholars – Palestrina: Missa Papae Marcelli - 1c. Kyrie Eleison 2"
+    }
+   ]
+  },
+  {
+   "id": "monteverdi",
+   "naam": "Claudio Monteverdi",
+   "soort": "componist",
+   "van": 1567,
+   "tot": 1643,
+   "plaats": {
+    "naam": "Venetië",
+    "lat": 45.44,
+    "lon": 12.33
+   },
+   "invloeden": [
+    "renaissance"
+   ],
+   "context": "Brug van renaissance naar barok. Schreef met L'Orfeo (1607) een van de eerste opera's en maakte de tekst leidend boven de regels.",
+   "kenmerken": {
+    "instrumenten": "Stemmen met continuo, vroege strijkers en kornetten.",
+    "harmonie": "Expressieve dissonanten op het woord.",
+    "ritme": "Vrij in recitatief, dansant in koren.",
+    "klank": "Theatraal, op de tekst gericht."
+   },
+   "letop": [
+    "Zang die bijna spreekt boven een akkoordbegeleiding"
+   ],
+   "herken": "De zang die de tekst volgt boven een eenvoudige continuobegeleiding wijst op de vroege barok van Monteverdi.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Monteverdi L'Orfeo Toccata",
+     "artiest": "Monteverdi",
+     "titel": "Toccata",
+     "deezer": 396792492,
+     "gevonden": "René Jacobs – L'Orfeo, SV 318, Prologo: Toccata"
+    }
+   ]
+  },
+  {
+   "id": "bach",
+   "naam": "Johann Sebastian Bach",
+   "soort": "componist",
+   "van": 1685,
+   "tot": 1750,
+   "plaats": {
+    "naam": "Leipzig",
+    "lat": 51.34,
+    "lon": 12.37
+   },
+   "invloeden": [
+    "barok"
+   ],
+   "context": "Cantor in Leipzig. Bracht het contrapunt tot een hoogtepunt: fuga's, cantates, passies, suites. Voor veel musici het fundament van de harmonie.",
+   "kenmerken": {
+    "instrumenten": "Orgel, klavecimbel, strijkers, koor.",
+    "harmonie": "Dicht contrapunt, rijke harmonie onder elke melodie.",
+    "ritme": "Doorlopend, motorisch.",
+    "klank": "Gelaagd: meerdere melodieën tegelijk die allemaal belangrijk zijn."
+   },
+   "letop": [
+    "Meerdere zelfstandige melodielijnen tegelijk",
+    "Een thema dat in alle stemmen terugkomt (fuga)"
+   ],
+   "herken": "Het dichte contrapunt met zelfstandige stemmen en de doorlopende beweging wijzen op Bach.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Bach Brandenburg Concerto 3 Allegro",
+     "artiest": "Bach",
+     "titel": "Brandenburg",
+     "deezer": 67348054,
+     "gevonden": "Berliner Philharmoniker – Brandenburg Concerto No. 3 in G Major, BWV 1048 : J.S. Bach: Brandenburg Concerto No. 3 in G Major, BWV 1048: III. Allegro"
+    },
+    {
+     "zoek": "Glenn Gould Goldberg Variations Aria 1981",
+     "artiest": "Gould",
+     "titel": "Aria",
+     "deezer": 2170984,
+     "gevonden": "Glenn Gould – Goldberg Variations; BWV 988/Aria"
+    }
+   ]
+  },
+  {
+   "id": "handel",
+   "naam": "Georg Friedrich Händel",
+   "soort": "componist",
+   "van": 1685,
+   "tot": 1759,
+   "plaats": {
+    "naam": "Londen",
+    "lat": 51.51,
+    "lon": -0.13
+   },
+   "invloeden": [
+    "barok"
+   ],
+   "context": "Duitser die in Londen opera's en oratoria schreef (Messiah). Directer en theatraler dan Bach: grote koren, heldere effecten.",
+   "kenmerken": {
+    "instrumenten": "Koor, orkest met trompetten en pauken.",
+    "harmonie": "Eenvoudiger dan Bach, groots en helder.",
+    "ritme": "Statig, vaak dansant.",
+    "klank": "Feestelijk en groots."
+   },
+   "letop": [
+    "Groot koor met trompetten",
+    "Heldere, makkelijk mee te zingen melodieën"
+   ],
+   "herken": "Het grootse koor met trompetten en de heldere, theatrale opbouw wijzen op Händel.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Gardiner Messiah Hallelujah English Baroque Soloists",
+     "artiest": "Monteverdi Choir",
+     "titel": "Hallelujah",
+     "deezer": 4183059,
+     "gevonden": "Monteverdi Choir – Messiah, HWV 56, Pt. 2 : Handel: Messiah, HWV 56, Pt. 2: No. 44, Hallelujah Chorus"
+    }
+   ]
+  },
+  {
+   "id": "vivaldi",
+   "naam": "Antonio Vivaldi",
+   "soort": "componist",
+   "van": 1678,
+   "tot": 1741,
+   "plaats": {
+    "naam": "Venetië",
+    "lat": 45.44,
+    "lon": 12.33
+   },
+   "invloeden": [
+    "barok"
+   ],
+   "context": "Venetiaanse priester en violist. Schreef honderden concerten in drie delen (snel–langzaam–snel), met virtuoze vioolpartijen.",
+   "kenmerken": {
+    "instrumenten": "Solo-viool en strijkorkest met continuo.",
+    "harmonie": "Eenvoudige, krachtige harmonie, veel sequensen.",
+    "ritme": "Energiek, motorisch, met herhaalde akkoorden.",
+    "klank": "Fel en helder."
+   },
+   "letop": [
+    "Ritornello: het orkest herhaalt steeds hetzelfde thema tussen de solo's",
+    "Snelle vioolloopjes"
+   ],
+   "herken": "Het steeds terugkerende orkestthema met virtuoze vioolsolo's ertussen wijst op Vivaldi.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Vivaldi Four Seasons Spring Allegro",
+     "artiest": "Vivaldi",
+     "titel": "Spring",
+     "deezer": 4182674,
+     "gevonden": "I Musici – The Four Seasons, Spring, Violin Concerto in E Major, RV 269, Op. 8 No. 1 : Vivaldi: The Four Seasons, Spring, Violin Concerto in E Major, RV 269, Op. 8 No. 1: I. Allegro"
+    }
+   ]
+  },
+  {
+   "id": "haydn",
+   "naam": "Joseph Haydn",
+   "soort": "componist",
+   "van": 1732,
+   "tot": 1809,
+   "plaats": {
+    "naam": "Wenen",
+    "lat": 48.21,
+    "lon": 16.37
+   },
+   "invloeden": [
+    "classicisme"
+   ],
+   "context": "'Vader' van de symfonie en het strijkkwartet. Dertig jaar in dienst van de familie Esterházy. Speels, vol humor en verrassingen, en zuinig met materiaal: één motiefje wordt een heel deel.",
+   "kenmerken": {
+    "instrumenten": "Orkest, strijkkwartet.",
+    "harmonie": "Helder, met grappige onderbrekingen en onverwachte stiltes.",
+    "ritme": "Regelmatig, dansant, maar met plagerige onregelmatigheden.",
+    "klank": "Fris en droog."
+   },
+   "letop": [
+    "Humor: plotselinge stilte of harde klap",
+    "Eén kort motief dat overal opduikt",
+    "Volksachtige thema's"
+   ],
+   "herken": "De humor (een onverwachte stilte of klap) en het zuinige werken met één motief wijzen op Haydn, niet op Mozart.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Haydn Symphony 94 Surprise Andante",
+     "artiest": "Haydn",
+     "titel": "94",
+     "deezer": 68304009,
+     "gevonden": "Chambre De La Sarre – Symphonie n° 94 \"La Surprise\" en sol mineur : Haydn: Symphonie n° 94 \"La Surprise\" en sol mineur - Andante"
+    },
+    {
+     "zoek": "Haydn String Quartet Op 76 No 3 Emperor Poco adagio",
+     "artiest": "Haydn",
+     "titel": "Emperor",
+     "deezer": 68279674,
+     "gevonden": "Emerson String Quartet – String Quartet in C Major, Op. 76 No. 3, Hob. lll: 77 \"Emperor\" : Haydn: String Quartet in C Major, Op. 76 No. 3, Hob. lll: 77 \"Emperor\": II. Poco adagio, cantabile"
+    }
+   ]
+  },
+  {
+   "id": "mozart",
+   "naam": "Wolfgang Amadeus Mozart",
+   "soort": "componist",
+   "van": 1756,
+   "tot": 1791,
+   "plaats": {
+    "naam": "Wenen",
+    "lat": 48.21,
+    "lon": 16.37
+   },
+   "invloeden": [
+    "classicisme",
+    "haydn"
+   ],
+   "context": "Wonderkind uit Salzburg, later in Wenen. Waar Haydn met motieven bouwt, strooit Mozart met lange, zingende melodieën; zijn muziek klinkt moeiteloos maar heeft onder de oppervlakte veel chromatiek en schaduw.",
+   "kenmerken": {
+    "instrumenten": "Orkest, piano, opera.",
+    "harmonie": "Elegant, met chromatische doorgangen en plotselinge mineurkleuring.",
+    "ritme": "Regelmatig en soepel.",
+    "klank": "Lichtvoetig en zangerig."
+   },
+   "letop": [
+    "Lange, zingende melodieën (als een aria)",
+    "Veel verschillende thema's na elkaar",
+    "Kort donker moment in een vrolijk stuk"
+   ],
+   "herken": "De zingende, opera-achtige melodieën met veel verschillende thema's wijzen op Mozart, niet op Haydn.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Mozart Eine kleine Nachtmusik Allegro",
+     "artiest": "Mozart",
+     "titel": "Nachtmusik",
+     "deezer": 68301402,
+     "gevonden": "Wiener Philharmoniker – Eine kleine Nachtmusik, K. 525 : Mozart: Eine kleine Nachtmusik, K. 525: I. Allegro"
+    },
+    {
+     "zoek": "Mozart Piano Concerto 21 Andante",
+     "artiest": "Mozart",
+     "titel": "21",
+     "deezer": 66287138,
+     "gevonden": "Alfred Brendel – Piano Concerto No. 21 in C Major, K. 467 : Mozart: Piano Concerto No. 21 in C Major, K. 467: II. Andante"
+    }
+   ]
+  },
+  {
+   "id": "beethoven",
+   "naam": "Ludwig van Beethoven",
+   "soort": "componist",
+   "van": 1770,
+   "tot": 1827,
+   "plaats": {
+    "naam": "Wenen",
+    "lat": 48.21,
+    "lon": 16.37
+   },
+   "invloeden": [
+    "classicisme",
+    "haydn",
+    "mozart"
+   ],
+   "context": "Leerling van Haydn die de klassieke vormen openbrak. Korte, dwingende motieven, felle contrasten en een lange strijd naar een overwinning: het begin van de romantiek.",
+   "kenmerken": {
+    "instrumenten": "Orkest (groter dan bij Haydn), piano.",
+    "harmonie": "Klassiek, maar met heftige sforzando's en lange opbouw.",
+    "ritme": "Krachtig, met nadruk op ritmische motieven.",
+    "klank": "Dramatisch en dwingend."
+   },
+   "letop": [
+    "Plotselinge harde accenten (sforzando)",
+    "Een kort motief dat obsessief herhaald wordt",
+    "Lange opbouw naar een climax"
+   ],
+   "herken": "De dwingende motieven met harde accenten en de lange opbouw wijzen op Beethoven.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Beethoven Symphony 5 Allegro con brio Karajan",
+     "artiest": "Beethoven",
+     "titel": "5",
+     "deezer": 65442076,
+     "gevonden": "Berliner Philharmoniker – Symphony No. 5 in C Minor, Op. 67 : Beethoven: Symphony No. 5 in C Minor, Op. 67: I. Allegro con brio"
+    },
+    {
+     "zoek": "Beethoven Moonlight Sonata Adagio sostenuto Barenboim",
+     "artiest": "Beethoven",
+     "titel": "Moonlight",
+     "deezer": 69089334,
+     "gevonden": "Daniel Barenboim – Beethoven: Piano Sonata No. 14 in C-Sharp Minor, Op. 27 No. 2 \"Moonlight\": I. Adagio sostenuto"
+    }
+   ]
+  },
+  {
+   "id": "schubert",
+   "naam": "Franz Schubert",
+   "soort": "componist",
+   "van": 1797,
+   "tot": 1828,
+   "plaats": {
+    "naam": "Wenen",
+    "lat": 48.21,
+    "lon": 16.37
+   },
+   "invloeden": [
+    "beethoven",
+    "mozart"
+   ],
+   "context": "Schreef meer dan 600 liederen. Melodie staat voorop, en hij wisselt graag van majeur naar mineur (of andersom) op dezelfde grondtoon.",
+   "kenmerken": {
+    "instrumenten": "Zang en piano, kamermuziek.",
+    "harmonie": "Plotselinge wisselingen majeur/mineur, verre modulaties.",
+    "ritme": "Vaak een doorlopende begeleidingsfiguur.",
+    "klank": "Intiem en lyrisch."
+   },
+   "letop": [
+    "Lied met piano",
+    "Hetzelfde thema eerst in majeur, dan in mineur"
+   ],
+   "herken": "Het zingende lied met de wisseling tussen majeur en mineur wijst op Schubert.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Schubert Standchen Schwanengesang Fischer-Dieskau",
+     "artiest": "Schubert",
+     "titel": "Ständchen",
+     "deezer": 3438862,
+     "gevonden": "Dietrich Fischer-Dieskau – Schubert: Schwanengesang, D. 957: No. 4, Ständchen"
+    }
+   ]
+  },
+  {
+   "id": "chopin",
+   "naam": "Frédéric Chopin",
+   "soort": "componist",
+   "van": 1810,
+   "tot": 1849,
+   "plaats": {
+    "naam": "Parijs",
+    "lat": 48.85,
+    "lon": 2.35
+   },
+   "invloeden": [
+    "romantiek",
+    "mozart"
+   ],
+   "context": "Pools-Franse pianist die bijna alleen voor piano schreef: nocturnes, mazurka's, ballades. Zingende melodie in de rechterhand, wijde gebroken akkoorden links, veel rubato.",
+   "kenmerken": {
+    "instrumenten": "Solo piano.",
+    "harmonie": "Chromatisch, met versieringen als bij belcanto-opera.",
+    "ritme": "Rubato; mazurka- en walsritmes.",
+    "klank": "Intiem, met veel pedaal."
+   },
+   "letop": [
+    "Solo piano met zingende melodie en versieringen",
+    "Wijde gebroken akkoorden in de bas",
+    "Rubato"
+   ],
+   "herken": "De zingende pianomelodie met versieringen boven wijde gebroken akkoorden en veel rubato wijst op Chopin.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Chopin Nocturne Op 9 No 2 Rubinstein",
+     "artiest": "Rubinstein",
+     "titel": "Nocturne",
+     "deezer": 66682153,
+     "gevonden": "Arthur Rubinstein – Chopin: Nocturne No. 2 in E-Flat Major, Op. 9 No. 2"
+    }
+   ]
+  },
+  {
+   "id": "wagner",
+   "naam": "Richard Wagner",
+   "soort": "componist",
+   "van": 1813,
+   "tot": 1883,
+   "plaats": {
+    "naam": "Bayreuth",
+    "lat": 49.95,
+    "lon": 11.58
+   },
+   "invloeden": [
+    "beethoven",
+    "romantiek"
+   ],
+   "context": "Maakte opera tot 'Gesamtkunstwerk'. Leidmotieven voor personen en ideeën, eindeloze melodie en harmonie die steeds oplossing belooft maar uitstelt.",
+   "kenmerken": {
+    "instrumenten": "Reusachtig orkest met veel koper.",
+    "harmonie": "Extreem chromatisch, uitgestelde oplossingen (het Tristan-akkoord).",
+    "ritme": "Breed, golvend.",
+    "klank": "Overweldigend."
+   },
+   "letop": [
+    "Harmonie die steeds bijna oplost maar doorgaat",
+    "Groot koper"
+   ],
+   "herken": "De chromatische harmonie die steeds uitstelt en het enorme orkest wijzen op Wagner.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Wagner Tristan und Isolde Prelude",
+     "artiest": "Wagner",
+     "titel": "Tristan",
+     "deezer": 2877225462,
+     "gevonden": "Staatskapelle Dresden – Tristan und Isolde, Act I : Wagner: Tristan und Isolde, Act I: Prelude"
+    }
+   ]
+  },
+  {
+   "id": "brahms",
+   "naam": "Johannes Brahms",
+   "soort": "componist",
+   "van": 1833,
+   "tot": 1897,
+   "plaats": {
+    "naam": "Wenen",
+    "lat": 48.21,
+    "lon": 16.37
+   },
+   "invloeden": [
+    "beethoven",
+    "schubert",
+    "bach"
+   ],
+   "context": "Romanticus met klassieke vormen. Warm en vol, met ritmische verschuivingen (twee tegen drie) en dichte middenstemmen.",
+   "kenmerken": {
+    "instrumenten": "Orkest, piano, kamermuziek.",
+    "harmonie": "Rijk, maar functioneel; veel tertsen en sexten.",
+    "ritme": "Hemiolen: twee tegen drie.",
+    "klank": "Donker en warm."
+   },
+   "letop": [
+    "Ritme dat over de maatstreep schuift",
+    "Volle, warme middenstemmen"
+   ],
+   "herken": "De warme, volle klank met ritmes die over de maatstreep schuiven wijst op Brahms.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Brahms Hungarian Dance No 5 Abbado Wiener Philharmoniker",
+     "artiest": "Wiener",
+     "titel": "Hungarian",
+     "deezer": 4158796,
+     "gevonden": "Wiener Philharmoniker – 21 Hungarian Dances, WoO 1 : Brahms: 21 Hungarian Dances, WoO 1: Hungarian Dance No. 5 in G Minor. Allegro (Orch. Schmeling)"
+    }
+   ]
+  },
+  {
+   "id": "debussy",
+   "naam": "Claude Debussy",
+   "soort": "componist",
+   "van": 1862,
+   "tot": 1918,
+   "plaats": {
+    "naam": "Parijs",
+    "lat": 48.85,
+    "lon": 2.35
+   },
+   "invloeden": [
+    "impressionisme",
+    "wagner",
+    "chopin"
+   ],
+   "context": "Wilde weg van Wagner. Liet akkoorden op zichzelf staan, gebruikte de hele-toonsladder en pentatoniek, en dacht in klankkleur.",
+   "kenmerken": {
+    "instrumenten": "Piano, orkest met harp en fluit.",
+    "harmonie": "Parallelle akkoorden, hele-toonsladder, modi.",
+    "ritme": "Vrij, zwevend.",
+    "klank": "Wazig en kleurrijk."
+   },
+   "letop": [
+    "Parallel verschuivende akkoorden",
+    "Geen duidelijk eind van een zin"
+   ],
+   "herken": "De zwevende, parallelle akkoorden zonder duidelijke richting wijzen op Debussy.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Seong-Jin Cho Debussy Clair de lune",
+     "artiest": "Cho",
+     "titel": "Clair de lune",
+     "deezer": 427221132,
+     "gevonden": "Seong-Jin Cho – Suite bergamasque, CD 82 : Debussy: Suite bergamasque, CD 82: III. Clair de lune"
+    },
+    {
+     "zoek": "Debussy Prelude a l'apres-midi d'un faune",
+     "artiest": "Debussy",
+     "titel": "faune",
+     "deezer": 71068393,
+     "gevonden": "Berliner Philharmoniker – Debussy: Prélude à l'après-midi d'un faune, CD 87a"
+    }
+   ]
+  },
+  {
+   "id": "ravel",
+   "naam": "Maurice Ravel",
+   "soort": "componist",
+   "van": 1875,
+   "tot": 1937,
+   "plaats": {
+    "naam": "Parijs",
+    "lat": 48.85,
+    "lon": 2.35
+   },
+   "invloeden": [
+    "debussy"
+   ],
+   "context": "Helderder en preciezer dan Debussy, een meester van orkestratie. Bolero is één melodie die steeds anders geïnstrumenteerd wordt.",
+   "kenmerken": {
+    "instrumenten": "Orkest, piano.",
+    "harmonie": "Rijke septiemakkoorden, maar met duidelijke vorm.",
+    "ritme": "Vaak dansant (bolero, wals, pavane).",
+    "klank": "Glanzend en precies."
+   },
+   "letop": [
+    "Heldere vorm met impressionistische kleuren",
+    "Virtuoze orkestratie"
+   ],
+   "herken": "De impressionistische kleuren in een heldere, strakke vorm wijzen op Ravel.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Ravel Bolero",
+     "artiest": "Ravel",
+     "titel": "Bol",
+     "deezer": 12778838,
+     "gevonden": "Royal Philharmonic Orchestra (conducted By Barry Wordsworth / Piano By Christopher O'riley) – Ravel - Bolero"
+    },
+    {
+     "zoek": "Ravel Pavane pour une infante defunte",
+     "artiest": "Ravel",
+     "titel": "Pavane",
+     "deezer": 117224292,
+     "gevonden": "Bertrand Chamayou – Ravel: Pavane pour une infante défunte, M. 19"
+    }
+   ]
+  },
+  {
+   "id": "stravinsky",
+   "naam": "Igor Stravinsky",
+   "soort": "componist",
+   "van": 1882,
+   "tot": 1971,
+   "plaats": {
+    "naam": "Parijs",
+    "lat": 48.85,
+    "lon": 2.35
+   },
+   "invloeden": [
+    "modernisme"
+   ],
+   "context": "Russische componist wiens Le Sacre du printemps (1913) in Parijs een rel veroorzaakte. Ritme als hoofdzaak: gestampte akkoorden, verschuivende accenten.",
+   "kenmerken": {
+    "instrumenten": "Groot orkest, slagwerk.",
+    "harmonie": "Polytonaal, botsende akkoorden.",
+    "ritme": "Wisselende maatsoorten, gestampte accenten.",
+    "klank": "Ruw en primitief, later strak neoclassicistisch."
+   },
+   "letop": [
+    "Gestampte, herhaalde akkoorden",
+    "Accenten die steeds op een andere tel vallen"
+   ],
+   "herken": "De gestampte akkoorden met onregelmatige accenten wijzen op Stravinsky.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Stravinsky Rite of Spring Augurs of Spring",
+     "artiest": "Stravinsky",
+     "titel": "Augurs",
+     "deezer": 2377591145,
+     "gevonden": "Leif Ove Andsnes – Stravinsky: The Rite of Spring, K015 (Version for 2 Pianos), Pt. 1: II. The Augurs of Spring"
+    }
+   ]
+  },
+  {
+   "id": "reich",
+   "naam": "Steve Reich",
+   "soort": "componist",
+   "van": 1936,
+   "tot": 2026,
+   "plaats": {
+    "naam": "New York",
+    "lat": 40.71,
+    "lon": -74.0
+   },
+   "invloeden": [
+    "minimal"
+   ],
+   "context": "Pionier van minimal music: patronen die langzaam uit fase gaan. Grote invloed op elektronische muziek.",
+   "kenmerken": {
+    "instrumenten": "Marimba's, piano's, stemmen, tape.",
+    "harmonie": "Modaal, langzaam verschuivend.",
+    "ritme": "Strakke puls, faseverschuiving.",
+    "klank": "Pulserend en hypnotisch."
+   },
+   "letop": [
+    "Pulserende herhaling op marimba of piano",
+    "Patronen die uit fase raken"
+   ],
+   "herken": "De pulserende patronen die langzaam verschuiven wijzen op Steve Reich.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Steve Reich Music for 18 Musicians Pulses",
+     "artiest": "Reich",
+     "titel": "Pulses",
+     "deezer": 3924147,
+     "gevonden": "Steve Reich and Musicians – Music for 18 Musicians: Pulses"
+    }
+   ]
+  },
+  {
+   "id": "part",
+   "naam": "Arvo Pärt",
+   "soort": "componist",
+   "van": 1935,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Tallinn",
+    "lat": 59.44,
+    "lon": 24.75
+   },
+   "invloeden": [
+    "minimal",
+    "renaissance"
+   ],
+   "context": "Estse componist van de 'tintinnabuli'-stijl: één stem loopt langs de ladder, een andere tikt de noten van de drieklank aan. Stil en spiritueel.",
+   "kenmerken": {
+    "instrumenten": "Strijkers, piano, koor.",
+    "harmonie": "Eén drieklank als klokkenspel, langs een ladder.",
+    "ritme": "Langzaam, veel stilte.",
+    "klank": "Sober en stil."
+   },
+   "letop": [
+    "Heel langzaam, met veel stilte",
+    "Klokachtige drieklanktonen"
+   ],
+   "herken": "De sobere, klokachtige drieklanken met veel stilte wijzen op Arvo Pärt.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Arvo Part Spiegel im Spiegel",
+     "artiest": "rt",
+     "titel": "Spiegel",
+     "deezer": 2430837735,
+     "gevonden": "Arvo Pärt – Spiegel im Spiegel"
+    }
+   ]
+  },
+  {
+   "id": "blues",
+   "naam": "Blues",
+   "soort": "genre",
+   "van": 1900,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Mississippi-delta",
+    "lat": 33.5,
+    "lon": -90.5
+   },
+   "invloeden": [],
+   "context": "Ontstaan onder Afro-Amerikanen in het zuiden van de VS, uit worksongs en spirituals. Het 12-maats schema en de 'blue notes' (verlaagde terts, kwint en septiem) liggen onder vrijwel alle latere popmuziek.",
+   "kenmerken": {
+    "instrumenten": "Akoestische gitaar en stem, later elektrische gitaar, mondharmonica, piano.",
+    "harmonie": "12-maats schema I–IV–V, dominantseptiemakkoorden, blue notes.",
+    "ritme": "Shuffle (swingende achtsten), vraag en antwoord.",
+    "klank": "Rauw, dichtbij, persoonlijk."
+   },
+   "letop": [
+    "Het 12-maats schema",
+    "Vraag (zang) en antwoord (gitaar)",
+    "Blue notes: tonen tussen majeur en mineur"
+   ],
+   "herken": "Het 12-maats schema met vraag en antwoord tussen stem en gitaar en de blue notes wijzen op blues.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Robert Johnson Cross Road Blues",
+     "artiest": "Robert Johnson",
+     "titel": "Cross Road",
+     "deezer": 851722,
+     "gevonden": "Robert Johnson – Cross Road Blues"
+    },
+    {
+     "zoek": "Muddy Waters Hoochie Coochie Man",
+     "artiest": "Muddy Waters",
+     "titel": "Hoochie",
+     "deezer": 6178785,
+     "gevonden": "Muddy Waters – Hoochie Coochie Man"
+    }
+   ]
+  },
+  {
+   "id": "gospel",
+   "naam": "Gospel",
+   "soort": "genre",
+   "van": 1930,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Chicago",
+    "lat": 41.88,
+    "lon": -87.63
+   },
+   "invloeden": [
+    "blues"
+   ],
+   "context": "Kerkmuziek van Afro-Amerikaanse gemeenten, met de energie van de blues. Thomas A. Dorsey in Chicago gaf het vorm; soul is er direct uit gegroeid.",
+   "kenmerken": {
+    "instrumenten": "Koor, hammondorgel, piano, handgeklap.",
+    "harmonie": "Rijke akkoorden, plagale cadens (IV–I, 'amen').",
+    "ritme": "Handgeklap op 2 en 4.",
+    "klank": "Uitbundig, met voorzanger en koor."
+   },
+   "letop": [
+    "Voorganger en koor in vraag en antwoord",
+    "Hammondorgel",
+    "Klappen op 2 en 4"
+   ],
+   "herken": "De voorzanger met antwoordend koor, het hammondorgel en het klappen op 2 en 4 wijzen op gospel.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Mahalia Jackson How I Got Over",
+     "artiest": "Mahalia Jackson",
+     "titel": "How I Got Over",
+     "deezer": 106080372,
+     "gevonden": "Mahalia Jackson – How I Got Over"
+    }
+   ]
+  },
+  {
+   "id": "jazz",
+   "naam": "Jazz",
+   "soort": "genre",
+   "van": 1915,
+   "tot": 2026,
+   "plaats": {
+    "naam": "New Orleans",
+    "lat": 29.95,
+    "lon": -90.07
+   },
+   "invloeden": [
+    "blues",
+    "romantiek"
+   ],
+   "context": "Ontstaan in New Orleans uit blues, ragtime en brassbands. Kern: improvisatie en swing. Van big band (swing) via bebop en cool naar modal en fusion.",
+   "kenmerken": {
+    "instrumenten": "Trompet, saxofoon, piano, contrabas, drums met ride-bekken.",
+    "harmonie": "Septiem- en uitgebreide akkoorden, ii–V–I, substituties.",
+    "ritme": "Swing: ongelijke achtsten, accent op 2 en 4.",
+    "klank": "Akoestisch, levendig, ruimte voor solo's."
+   },
+   "letop": [
+    "Swingende achtsten op het ride-bekken",
+    "Een walking bass",
+    "Solo's die over het akkoordschema improviseren"
+   ],
+   "herken": "De swingende ride met walking bass en de improvisaties over rijke septiemakkoorden wijzen op jazz.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Miles Davis So What",
+     "artiest": "Miles Davis",
+     "titel": "So What",
+     "deezer": 2711778,
+     "gevonden": "Miles Davis – So What (feat. John Coltrane, Cannonball Adderley & Bill Evans)"
+    },
+    {
+     "zoek": "Louis Armstrong West End Blues",
+     "artiest": "Louis Armstrong",
+     "titel": "West End",
+     "deezer": 586135,
+     "gevonden": "Louis Armstrong – West End Blues"
+    }
+   ]
+  },
+  {
+   "id": "rnb",
+   "naam": "Rhythm & blues",
+   "soort": "genre",
+   "van": 1945,
+   "tot": 1965,
+   "plaats": {
+    "naam": "Chicago",
+    "lat": 41.88,
+    "lon": -87.63
+   },
+   "invloeden": [
+    "blues",
+    "jazz",
+    "gospel"
+   ],
+   "context": "Dansbare, versterkte blues met jazzblazers. De brug van blues naar rock-'n-roll en soul.",
+   "kenmerken": {
+    "instrumenten": "Elektrische gitaar, saxofoon, piano, bas, drums.",
+    "harmonie": "Blues-schema's.",
+    "ritme": "Shuffle en backbeat.",
+    "klank": "Stevig en dansbaar."
+   },
+   "letop": [
+    "Saxofoonsolo",
+    "Backbeat op 2 en 4"
+   ],
+   "herken": "De dansbare blues met saxofoon en sterke backbeat is rhythm & blues.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Ray Charles What'd I Say",
+     "artiest": "Ray Charles",
+     "titel": "What'd I Say",
+     "deezer": 1903233,
+     "gevonden": "Ray Charles – What'd I Say"
+    }
+   ]
+  },
+  {
+   "id": "rocknroll",
+   "naam": "Rock-'n-roll",
+   "soort": "genre",
+   "van": 1954,
+   "tot": 1965,
+   "plaats": {
+    "naam": "Memphis",
+    "lat": 35.15,
+    "lon": -90.05
+   },
+   "invloeden": [
+    "rnb",
+    "blues"
+   ],
+   "context": "Rhythm & blues plus country, voor tieners. Chuck Berry, Little Richard, Elvis. Gitaar wordt het hoofdinstrument.",
+   "kenmerken": {
+    "instrumenten": "Elektrische gitaar, contrabas, drums, piano.",
+    "harmonie": "12-maats blues, I–IV–V.",
+    "ritme": "Snelle backbeat, rechte of shuffle-achtsten.",
+    "klank": "Opgewonden en luid."
+   },
+   "letop": [
+    "Gitaarriffs over een bluesschema",
+    "Snelle backbeat"
+   ],
+   "herken": "Het snelle bluesschema met gitaarriffs en een harde backbeat is rock-'n-roll.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Chuck Berry Johnny B. Goode",
+     "artiest": "Chuck Berry",
+     "titel": "Johnny B",
+     "deezer": 2689636,
+     "gevonden": "Chuck Berry – Johnny B. Goode"
+    }
+   ]
+  },
+  {
+   "id": "soul",
+   "naam": "Soul",
+   "soort": "genre",
+   "van": 1958,
+   "tot": 1975,
+   "plaats": {
+    "naam": "Detroit",
+    "lat": 42.33,
+    "lon": -83.05
+   },
+   "invloeden": [
+    "gospel",
+    "rnb"
+   ],
+   "context": "Gospel met wereldlijke teksten. Motown (Detroit) maakte het gepolijst, Stax (Memphis) rauw. Grote stemmen, blazers, emotie.",
+   "kenmerken": {
+    "instrumenten": "Stem, blazers, strijkers (Motown), hammond, bas, drums.",
+    "harmonie": "Gospelakkoorden, majeur-septiemen.",
+    "ritme": "Backbeat, tamboerijn op 2 en 4.",
+    "klank": "Warm en emotioneel."
+   },
+   "letop": [
+    "Grote gospelstem",
+    "Blazerssectie",
+    "Tamboerijn op de backbeat"
+   ],
+   "herken": "De grote gospelstem met blazers en tamboerijn op de backbeat wijst op soul.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Aretha Franklin Respect",
+     "artiest": "Aretha Franklin",
+     "titel": "Respect",
+     "deezer": 961998882,
+     "gevonden": "Aretha Franklin – Respect"
+    },
+    {
+     "zoek": "Marvin Gaye What's Going On",
+     "artiest": "Marvin Gaye",
+     "titel": "What's Going On",
+     "deezer": 1133408852,
+     "gevonden": "Marvin Gaye – What's Going On"
+    }
+   ]
+  },
+  {
+   "id": "funk",
+   "naam": "Funk",
+   "soort": "genre",
+   "van": 1965,
+   "tot": 1985,
+   "plaats": {
+    "naam": "Augusta / New York",
+    "lat": 40.71,
+    "lon": -74.0
+   },
+   "invloeden": [
+    "soul",
+    "jazz"
+   ],
+   "context": "James Brown haalde de nadruk naar 'the one': de eerste tel. Harmonie wordt minder belangrijk, groove alles. Elk instrument speelt een kort, in elkaar grijpend patroon.",
+   "kenmerken": {
+    "instrumenten": "Slapbas, krabbelende gitaar, blazerstoten, drums.",
+    "harmonie": "Vaak één akkoord (vamp), dominant-9-akkoorden.",
+    "ritme": "Zestienden, nadruk op de 1, syncopen.",
+    "klank": "Strak en droog."
+   },
+   "letop": [
+    "Eén akkoord dat lang blijft (vamp)",
+    "Krabbelende zestienden op gitaar",
+    "Nadruk op de eerste tel"
+   ],
+   "herken": "Eén akkoord lang, krabbelende gitaar en de nadruk op 'the one' wijzen op funk, niet op soul.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "James Brown Sex Machine",
+     "artiest": "James Brown",
+     "titel": "Sex Machine",
+     "deezer": 548876882,
+     "gevonden": "James Brown – Get Up I Feel Like Being Like A Sex Machine, Pts. 1 & 2"
+    },
+    {
+     "zoek": "Parliament Flash Light",
+     "artiest": "Parliament",
+     "titel": "Flash Light",
+     "deezer": 2515096,
+     "gevonden": "Parliament – Flash Light"
+    }
+   ]
+  },
+  {
+   "id": "reggae",
+   "naam": "Reggae",
+   "soort": "genre",
+   "van": 1968,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Kingston",
+    "lat": 17.97,
+    "lon": -76.79
+   },
+   "invloeden": [
+    "rnb",
+    "soul"
+   ],
+   "context": "Uit Jamaicaanse ska en rocksteady. De gitaar 'skankt' op de tegentijd, de bas is zwaar en melodieus, de drum valt soms pas op de 3 ('one drop').",
+   "kenmerken": {
+    "instrumenten": "Bas, gitaar, orgel, drums.",
+    "harmonie": "Eenvoudig, vaak twee akkoorden.",
+    "ritme": "Offbeat-skank, one drop op tel 3.",
+    "klank": "Ruim, met veel bas en echo (dub)."
+   },
+   "letop": [
+    "Gitaar op de tegentijd",
+    "Zware, melodische bas",
+    "Bassdrum en snare samen op 3"
+   ],
+   "herken": "De skank op de tegentijd met zware bas en een drum op de 3 wijst op reggae.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Bob Marley Stir It Up",
+     "artiest": "Bob Marley",
+     "titel": "Stir It Up",
+     "deezer": 4677851,
+     "gevonden": "Bob Marley & The Wailers – Stir It Up"
+    }
+   ]
+  },
+  {
+   "id": "disco",
+   "naam": "Disco",
+   "soort": "genre",
+   "van": 1973,
+   "tot": 1982,
+   "plaats": {
+    "naam": "New York",
+    "lat": 40.71,
+    "lon": -74.0
+   },
+   "invloeden": [
+    "soul",
+    "funk"
+   ],
+   "context": "Dansmuziek uit de clubs van New York (en Philadelphia). Four-on-the-floor met open hi-hat op de tegentijd, strijkers en een octaverende bas.",
+   "kenmerken": {
+    "instrumenten": "Strijkers, blazers, bas, drums, later synthesizers.",
+    "harmonie": "Soulakkoorden, vaak mineur-septiemen.",
+    "ritme": "Four-on-the-floor, open hi-hat op de 'en'.",
+    "klank": "Glanzend, groots en dansbaar."
+   },
+   "letop": [
+    "Bassdrum op elke tel",
+    "Open hi-hat tussen de tellen",
+    "Strijkers en octaverende bas"
+   ],
+   "herken": "Four-on-the-floor met open hi-hat, strijkers en een octaverende bas wijzen op disco.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Chic Le Freak",
+     "artiest": "Chic",
+     "titel": "Le Freak",
+     "deezer": 72060062,
+     "gevonden": "Chic – Le Freak"
+    },
+    {
+     "zoek": "Donna Summer I Feel Love",
+     "artiest": "Donna Summer",
+     "titel": "I Feel Love",
+     "deezer": 1560033,
+     "gevonden": "Donna Summer – I Feel Love"
+    }
+   ]
+  },
+  {
+   "id": "hiphop",
+   "naam": "Hiphop",
+   "soort": "genre",
+   "van": 1973,
+   "tot": 2026,
+   "plaats": {
+    "naam": "The Bronx",
+    "lat": 40.84,
+    "lon": -73.87
+   },
+   "invloeden": [
+    "funk",
+    "disco",
+    "reggae"
+   ],
+   "context": "Begonnen op feesten in de Bronx: DJ's lussen de 'break' van funkplaten, MC's rappen erover. Later samples, drumcomputers (808) en trap.",
+   "kenmerken": {
+    "instrumenten": "Draaitafels, sampler, drumcomputer, stem.",
+    "harmonie": "Gesampelde lussen; harmonie vaak één of twee akkoorden.",
+    "ritme": "Zware kick en snare op 2 en 4, rond 85–100 bpm; trap met hi-hatrollen.",
+    "klank": "Droog, vooraan gemixte stem."
+   },
+   "letop": [
+    "Rap",
+    "Gelust sample",
+    "Kick en snare zwaar en traag"
+   ],
+   "herken": "De rap over een gelust sample met een zware, trage beat is hiphop.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Grandmaster Flash The Message",
+     "artiest": "Grandmaster Flash",
+     "titel": "The Message",
+     "deezer": 3801443842,
+     "gevonden": "Grandmaster Flash & The Furious Five – The Message (Extended Version)"
+    },
+    {
+     "zoek": "A Tribe Called Quest Can I Kick It",
+     "artiest": "Tribe Called Quest",
+     "titel": "Can I Kick It",
+     "deezer": 873321,
+     "gevonden": "A Tribe Called Quest – Can I Kick It?"
+    }
+   ]
+  },
+  {
+   "id": "house",
+   "naam": "House (Chicago)",
+   "soort": "genre",
+   "van": 1984,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Chicago",
+    "lat": 41.88,
+    "lon": -87.63
+   },
+   "invloeden": [
+    "disco",
+    "soul",
+    "gospel"
+   ],
+   "context": "Ontstaan in Chicago, genoemd naar de Warehouse, waar Frankie Knuckles draaide. Disco zonder band: drumcomputer (TR-808/909), bas uit een synth, vaak gospelvocalen en pianoakkoorden.",
+   "kenmerken": {
+    "instrumenten": "Drumcomputer (TR-909), synthbas, piano, stem.",
+    "harmonie": "Mineur-septiemen en gospelakkoorden, vaak een loop van twee of vier akkoorden.",
+    "ritme": "Four-on-the-floor, 118–128 bpm, clap op 2 en 4, open hi-hat op de tegentijd.",
+    "klank": "Warm, soulvol, met diepte."
+   },
+   "letop": [
+    "Pianoakkoorden of gospelstem",
+    "Clap op 2 en 4",
+    "Warm en soulvol, niet koel"
+   ],
+   "herken": "Four-on-the-floor met warme pianoakkoorden en een soulvolle stem is Chicago-house, niet de koelere techno uit Detroit.",
+   "mensen": [
+    "frankie-knuckles"
+   ],
+   "voorbeelden": [
+    {
+     "zoek": "Frankie Knuckles Your Love",
+     "artiest": "Frankie Knuckles",
+     "titel": "Your Love",
+     "deezer": 1600906202,
+     "gevonden": "Frankie Knuckles – Your Love"
+    },
+    {
+     "zoek": "Mr. Fingers Can You Feel It",
+     "artiest": "Mr. Fingers",
+     "titel": "Can You Feel It",
+     "deezer": 6169137,
+     "gevonden": "Mr. Fingers – Can You Feel It"
+    }
+   ]
+  },
+  {
+   "id": "frankie-knuckles",
+   "naam": "Frankie Knuckles",
+   "soort": "artiest",
+   "van": 1955,
+   "tot": 2014,
+   "plaats": {
+    "naam": "Chicago",
+    "lat": 41.88,
+    "lon": -87.63
+   },
+   "invloeden": [
+    "disco",
+    "gospel"
+   ],
+   "context": "DJ uit New York die in 1977 naar Chicago ging om in de Warehouse te draaien. Hij verlengde discoplaten met een bandrecorder en een drumcomputer onder de mix: daaruit groeide house. Naar hem is deze app vernoemd.",
+   "kenmerken": {
+    "instrumenten": "Draaitafels, bandrecorder, TR-909, later studio met piano en strijkers.",
+    "harmonie": "Soul- en gospelakkoorden, warme mineur-septiemen.",
+    "ritme": "Four-on-the-floor rond 120 bpm.",
+    "klank": "Warm, soulvol, met strijkers en piano."
+   },
+   "letop": [
+    "Lange, opbouwende intro's",
+    "Gospelachtige stem",
+    "Strijkers en piano boven een drumcomputer"
+   ],
+   "herken": "De warme, soulvolle house met piano, strijkers en een gospelstem is de stijl van Frankie Knuckles.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Frankie Knuckles Your Love",
+     "artiest": "Frankie Knuckles",
+     "titel": "Your Love",
+     "deezer": 1600906202,
+     "gevonden": "Frankie Knuckles – Your Love"
+    },
+    {
+     "zoek": "Frankie Knuckles The Whistle Song",
+     "artiest": "Frankie Knuckles",
+     "titel": "Whistle",
+     "deezer": 8075587,
+     "gevonden": "Frankie Knuckles – The Whistle Song"
+    }
+   ]
+  },
+  {
+   "id": "techno",
+   "naam": "Techno (Detroit)",
+   "soort": "genre",
+   "van": 1985,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Detroit",
+    "lat": 42.33,
+    "lon": -83.05
+   },
+   "invloeden": [
+    "house",
+    "funk",
+    "minimal"
+   ],
+   "context": "De 'Belleville Three' (Juan Atkins, Derrick May, Kevin Saunderson) uit Detroit combineerden Kraftwerk, funk en futurisme. Machinaler en koeler dan house; later hard en minimaal in Berlijn.",
+   "kenmerken": {
+    "instrumenten": "Drumcomputer, synthesizers, sequencer.",
+    "harmonie": "Weinig akkoorden; strijkerspads en mineurmelodieën, vaak futuristisch.",
+    "ritme": "Four-on-the-floor, 125–140 bpm, sequencerpatronen.",
+    "klank": "Koel, machinaal, gericht op textuur en herhaling."
+   },
+   "letop": [
+    "Geen zang of hooguit flarden",
+    "Synthpatronen die langzaam veranderen",
+    "Futuristische, melancholieke pads"
+   ],
+   "herken": "Het koele, machinale geluid met synthpatronen en melancholieke pads, zonder soulstem, is Detroit-techno.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Derrick May Strings of Life",
+     "artiest": "Derrick May",
+     "titel": "Strings",
+     "deezer": 2205360757,
+     "gevonden": "Derrick May – Strings Of Life"
+    },
+    {
+     "zoek": "Model 500 No UFO's",
+     "artiest": "Model 500",
+     "titel": "U.F.O",
+     "deezer": 11713411,
+     "gevonden": "Model 500 – No U.F.Os (inst.)"
+    }
+   ]
+  },
+  {
+   "id": "punk",
+   "naam": "Punk",
+   "soort": "genre",
+   "van": 1975,
+   "tot": 1985,
+   "plaats": {
+    "naam": "Londen / New York",
+    "lat": 51.51,
+    "lon": -0.13
+   },
+   "invloeden": [
+    "rocknroll"
+   ],
+   "context": "Terug naar drie akkoorden en volle energie, tegen de opgeblazen rock van de jaren zeventig. Ramones in New York, Sex Pistols en The Clash in Londen. Doe-het-zelf.",
+   "kenmerken": {
+    "instrumenten": "Vervormde gitaar, bas, drums, schreeuwstem.",
+    "harmonie": "Drie powerchords, I–IV–V.",
+    "ritme": "Snel, rechte achtsten.",
+    "klank": "Rauw en kort."
+   },
+   "letop": [
+    "Snelle rechte achtsten",
+    "Powerchords",
+    "Kort en luid"
+   ],
+   "herken": "Snelle rechte achtsten met drie vervormde powerchords zijn punk.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Ramones Blitzkrieg Bop",
+     "artiest": "Ramones",
+     "titel": "Blitzkrieg",
+     "deezer": 131744724,
+     "gevonden": "Ramones – Blitzkrieg Bop (2016 Remaster)"
+    },
+    {
+     "zoek": "The Clash London Calling",
+     "artiest": "Clash",
+     "titel": "London Calling",
+     "deezer": 69924599,
+     "gevonden": "The Clash – London Calling (Remastered)"
+    }
+   ]
+  },
+  {
+   "id": "newwave",
+   "naam": "New wave en synthpop",
+   "soort": "genre",
+   "van": 1978,
+   "tot": 1990,
+   "plaats": {
+    "naam": "Londen / Düsseldorf",
+    "lat": 51.23,
+    "lon": 6.78
+   },
+   "invloeden": [
+    "punk",
+    "disco"
+   ],
+   "context": "Na punk: dezelfde energie, maar met synthesizers, drumcomputers en kunstzinnige ambities. Kraftwerk (Düsseldorf) was het voorbeeld.",
+   "kenmerken": {
+    "instrumenten": "Synthesizers, drumcomputer, elektrische gitaar.",
+    "harmonie": "Mineur, vaak eenvoudige loops.",
+    "ritme": "Strak, mechanisch.",
+    "klank": "Koel en glanzend."
+   },
+   "letop": [
+    "Synthesizer als hoofdinstrument",
+    "Strakke drumcomputer"
+   ],
+   "herken": "De koele synthesizers met strakke drumcomputer in liedvorm zijn new wave/synthpop.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Kraftwerk The Model",
+     "artiest": "Kraftwerk",
+     "titel": "Model",
+     "deezer": 4262789,
+     "gevonden": "Kraftwerk – The Model (2009 Remaster)"
+    },
+    {
+     "zoek": "New Order Blue Monday",
+     "artiest": "New Order",
+     "titel": "Blue Monday",
+     "deezer": 706051,
+     "gevonden": "New Order – Blue Monday '88"
+    }
+   ]
+  },
+  {
+   "id": "indie",
+   "naam": "Indie",
+   "soort": "genre",
+   "van": 1985,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Manchester / Seattle",
+    "lat": 53.48,
+    "lon": -2.24
+   },
+   "invloeden": [
+    "punk",
+    "newwave"
+   ],
+   "context": "Gitaarmuziek op onafhankelijke labels: van The Smiths via grunge en Britpop tot de indierock van de jaren 2000.",
+   "kenmerken": {
+    "instrumenten": "Gitaren, bas, drums, soms synths.",
+    "harmonie": "Gitaarakkoorden, vaak ongewone wendingen.",
+    "ritme": "Rock-backbeat.",
+    "klank": "Ruwer dan pop, persoonlijk."
+   },
+   "letop": [
+    "Gitaarband",
+    "Melodisch, maar niet gepolijst"
+   ],
+   "herken": "De gitaarband met een melodisch maar ongepolijst geluid wijst op indie.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "The Smiths This Charming Man",
+     "artiest": "Smiths",
+     "titel": "Charming Man",
+     "deezer": 5093604,
+     "gevonden": "The Smiths – This Charming Man (Single Version; 2008 Remaster)"
+    },
+    {
+     "zoek": "Arctic Monkeys I Bet You Look Good on the Dancefloor",
+     "artiest": "Arctic Monkeys",
+     "titel": "Dancefloor",
+     "deezer": 4315310,
+     "gevonden": "Arctic Monkeys – I Bet You Look Good On The Dancefloor"
+    }
+   ]
+  },
+  {
+   "id": "ambient",
+   "naam": "Ambient",
+   "soort": "genre",
+   "van": 1975,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Londen",
+    "lat": 51.51,
+    "lon": -0.13
+   },
+   "invloeden": [
+    "minimal",
+    "impressionisme"
+   ],
+   "context": "Brian Eno: muziek 'zo negeerbaar als interessant'. Klankvlakken zonder beat; later chill-out in de clubs.",
+   "kenmerken": {
+    "instrumenten": "Synthesizers, tape, effecten.",
+    "harmonie": "Lange, statische akkoorden.",
+    "ritme": "Geen of nauwelijks beat.",
+    "klank": "Ruim, galmend, zacht."
+   },
+   "letop": [
+    "Geen beat",
+    "Lange klankvlakken"
+   ],
+   "herken": "Lange klankvlakken zonder beat zijn ambient.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Brian Eno 1/1 Music for Airports",
+     "artiest": "Brian Eno",
+     "titel": "1/1",
+     "deezer": 3137841,
+     "gevonden": "Brian Eno – 1/1 (Remastered 2004)"
+    }
+   ]
+  },
+  {
+   "id": "dnb",
+   "naam": "Drum-'n-bass",
+   "soort": "genre",
+   "van": 1992,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Londen",
+    "lat": 51.51,
+    "lon": -0.13
+   },
+   "invloeden": [
+    "reggae",
+    "hiphop",
+    "techno"
+   ],
+   "context": "Uit de Britse rave- en jungle-scene: versnelde breakbeats (de 'Amen break') rond 170 bpm met een zware, trage bas eronder.",
+   "kenmerken": {
+    "instrumenten": "Gesamplede breakbeats, sub-bas, synths.",
+    "harmonie": "Mineur, pads, weinig akkoorden.",
+    "ritme": "Gebroken beat rond 170–175 bpm; bas voelt half zo snel.",
+    "klank": "Snel en diep."
+   },
+   "letop": [
+    "Razendsnelle gebroken drums",
+    "Diepe bas die half zo snel voelt"
+   ],
+   "herken": "De razendsnelle breakbeat met trage, diepe bas is drum-'n-bass.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Goldie Inner City Life",
+     "artiest": "Goldie",
+     "titel": "Inner City",
+     "deezer": 541148552,
+     "gevonden": "Goldie – Inner City Life"
+    },
+    {
+     "zoek": "LTJ Bukem Music",
+     "artiest": "Bukem",
+     "titel": "Music",
+     "deezer": 90432411,
+     "gevonden": "LTJ Bukem – Music (Original)"
+    }
+   ]
+  },
+  {
+   "id": "bossanova",
+   "naam": "Bossa nova",
+   "soort": "genre",
+   "van": 1958,
+   "tot": 1970,
+   "plaats": {
+    "naam": "Rio de Janeiro",
+    "lat": -22.9,
+    "lon": -43.2
+   },
+   "invloeden": [
+    "jazz"
+   ],
+   "context": "Samba vertraagd en verfijnd met jazzharmonie: João Gilberto, Tom Jobim. Gefluisterde zang over een tokkelende nylon-gitaar.",
+   "kenmerken": {
+    "instrumenten": "Nylonsnarige gitaar, zachte stem, piano, lichte percussie.",
+    "harmonie": "Jazzakkoorden: maj7, m7, chromatische baslijnen.",
+    "ritme": "Gesyncopeerd sambaritme, rustig.",
+    "klank": "Intiem en zacht."
+   },
+   "letop": [
+    "Gefluisterde zang",
+    "Nylon-gitaar met gesyncopeerd ritme",
+    "Jazzakkoorden"
+   ],
+   "herken": "De gefluisterde zang over een gesyncopeerde nylon-gitaar met jazzakkoorden is bossa nova.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Joao Gilberto Chega de Saudade",
+     "artiest": "Gilberto",
+     "titel": "Chega",
+     "deezer": 716533552,
+     "gevonden": "João Gilberto – Chega De Saudade"
+    },
+    {
+     "zoek": "Stan Getz Joao Gilberto The Girl from Ipanema",
+     "artiest": "Getz",
+     "titel": "Ipanema",
+     "deezer": 70734536,
+     "gevonden": "Stan Getz – The Girl from Ipanema (45 Rpm Issue)"
+    }
+   ]
+  },
+  {
+   "id": "chanson",
+   "naam": "Chanson",
+   "soort": "genre",
+   "van": 1930,
+   "tot": 2026,
+   "plaats": {
+    "naam": "Parijs",
+    "lat": 48.85,
+    "lon": 2.35
+   },
+   "invloeden": [
+    "romantiek"
+   ],
+   "context": "Het Franse lied waarin de tekst centraal staat: Piaf, Brel, Brassens, Gainsbourg. Van cabaret en musette tot de nouvelle chanson.",
+   "kenmerken": {
+    "instrumenten": "Stem, accordeon, piano, orkest.",
+    "harmonie": "Liedharmonie, vaak mineur, soms walsen.",
+    "ritme": "Vrij, tekstgericht.",
+    "klank": "Theatraal, de stem vooraan."
+   },
+   "letop": [
+    "Franse tekst die bijna verteld wordt",
+    "Accordeon of orkest"
+   ],
+   "herken": "Het tekstgerichte, theatrale Franse lied is chanson.",
+   "mensen": [],
+   "voorbeelden": [
+    {
+     "zoek": "Edith Piaf La vie en rose",
+     "artiest": "Piaf",
+     "titel": "La vie en rose",
+     "deezer": 73693857,
+     "gevonden": "Edith Piaf – La Vie en Rose"
+    },
+    {
+     "zoek": "Jacques Brel Ne me quitte pas",
+     "artiest": "Brel",
+     "titel": "Ne me quitte pas",
+     "deezer": 2296855,
+     "gevonden": "Jacques Brel – Ne me quitte pas"
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "niveaus": [
+   {
+    "naam": "Grote contrasten",
+    "vraag": "Welke stijl hoor je?",
+    "opties": [
+     "barok",
+     "romantiek",
+     "blues",
+     "house"
+    ]
+   },
+   {
+    "naam": "Klassiek of populair",
+    "vraag": "Welke stijl hoor je?",
+    "opties": [
+     "renaissance",
+     "classicisme",
+     "jazz",
+     "disco",
+     "hiphop",
+     "minimal"
+    ]
+   },
+   {
+    "naam": "Periodes in de klassiek",
+    "vraag": "Uit welke periode komt dit?",
+    "opties": [
+     "middeleeuwen",
+     "renaissance",
+     "barok",
+     "classicisme",
+     "romantiek",
+     "impressionisme",
+     "modernisme"
+    ]
+   },
+   {
+    "naam": "Populaire genres",
+    "vraag": "Welk genre is dit?",
+    "opties": [
+     "blues",
+     "jazz",
+     "soul",
+     "funk",
+     "reggae",
+     "disco",
+     "hiphop",
+     "punk",
+     "bossanova"
+    ]
+   },
+   {
+    "naam": "Componisten",
+    "vraag": "Van welke componist is dit?",
+    "opties": [
+     "bach",
+     "vivaldi",
+     "mozart",
+     "beethoven",
+     "chopin",
+     "debussy",
+     "stravinsky",
+     "reich"
+    ]
+   },
+   {
+    "naam": "Clubmuziek",
+    "vraag": "Welk genre is dit?",
+    "opties": [
+     "disco",
+     "house",
+     "techno",
+     "newwave",
+     "dnb",
+     "ambient"
+    ]
+   },
+   {
+    "naam": "Fijne onderscheidingen",
+    "vraag": "Wat hoor je?",
+    "opties": [
+     "haydn",
+     "mozart",
+     "house",
+     "techno",
+     "soul",
+     "funk",
+     "debussy",
+     "ravel"
+    ],
+    "paren": [
+     [
+      "haydn",
+      "mozart"
+     ],
+     [
+      "house",
+      "techno"
+     ],
+     [
+      "soul",
+      "funk"
+     ],
+     [
+      "debussy",
+      "ravel"
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -32,12 +32,34 @@ export interface Oefening {
 	uitleg: string;
 	niveaus: Niveau[];
 }
+export interface Stijl {
+	id: string;
+	naam: string;
+	soort: 'periode' | 'componist' | 'genre' | 'artiest';
+	van: number;
+	tot: number;
+	plaats: { naam: string; lat: number; lon: number };
+	invloeden: string[];
+	context: string;
+	kenmerken: { instrumenten: string; harmonie: string; ritme: string; klank: string };
+	letop: string[];
+	herken: string;
+	mensen: string[];
+	voorbeelden: { zoek: string; artiest: string; titel: string; deezer?: number; gevonden?: string }[];
+}
+export interface QuizNiveau {
+	naam: string;
+	vraag: string;
+	opties: string[];
+	paren?: string[][];
+}
 export interface Bundel {
 	versie: string;
 	leerpad: Leerpad;
 	paden?: Record<string, Leerpad>;
 	lessen: Record<string, Les>;
 	oefeningen: Record<string, Oefening>;
+	stijlen?: { knopen: Stijl[]; quiz: { niveaus: QuizNiveau[] } };
 }
 
 const LS = 'kn-inhoud';
