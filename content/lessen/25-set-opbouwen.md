@@ -24,7 +24,7 @@ Een vuistregel: niet te lang op hetzelfde niveau blijven, maar ook niet constant
 
 ## Voorbereiden
 
-Bekende DJ's bereiden niet de exacte volgorde voor, maar wel **groepjes** platen die goed samengaan, en een paar mogelijke routes ertussen. Zo kun je reageren op de zaal. Zodra je bibliotheek in Knuckles staat, helpt de setplanner met volgordes op toonsoort, tempo en energie.
+Bekende DJ's bereiden niet de exacte volgorde voor, maar wel **groepjes** platen die goed samengaan, en een paar mogelijke routes ertussen. Zo kun je reageren op de zaal. De [setplanner](/dj/set) maakt uit je eigen bibliotheek zo'n route op toonsoort, tempo en energie, en legt per overgang uit waarom die werkt. Gebruik hem als startpunt, niet als draaiboek.
 
 ```vraag
 {"vraag": "Je zit op 124 BPM in 6A en de zaal is klaar voor een piek. Welke volgende plaat geeft een gecontroleerde energieboost?", "opties": ["126 BPM in 8A", "110 BPM in 6B", "124 BPM in 1A"], "goed": 0, "uitleg": "Kleine tempostap omhoog en +2 op het wiel: een bekende energieboost. 1A ligt te ver weg, 110 BPM is een stap terug."}
