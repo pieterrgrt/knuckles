@@ -10,7 +10,24 @@
 	let fout = $state('');
 	let filter = $state<string>('alle');
 
-	const mijn = $derived(nummers());
+	interface BibNummer { id: number; titel: string; artiest: string; hoes: string; taal: string | null; instrumentaal: boolean }
+	let bib = $state<BibNummer[]>([]);
+	$effect(() => {
+		fetch('/api/bibliotheek/tracks').then((r) => (r.ok ? r.json() : { nummers: [] })).then((d) => (bib = d.nummers)).catch(() => {});
+	});
+	// bibliotheek (taal uit de tekst, door de werker bepaald) + nummers die je hier zelf opende
+	const mijn = $derived.by(() => {
+		const eigen = nummers();
+		const perId = new Map(eigen.map((n) => [n.id, n]));
+		const uitBib = bib
+			.filter((b) => !b.instrumentaal)
+			.map((b) => {
+				const e = perId.get(b.id);
+				return { id: b.id, titel: b.titel, artiest: b.artiest, hoes: b.hoes, taal: e?.eigenTaal ? e.taal : b.taal };
+			});
+		const ids = new Set(uitBib.map((b) => b.id));
+		return [...eigen.filter((n) => !ids.has(n.id)), ...uitBib];
+	});
 	const talen = $derived([...new Set(mijn.map((n) => n.taal ?? '?'))]);
 	const zichtbaar = $derived(filter === 'alle' ? mijn : mijn.filter((n) => (n.taal ?? '?') === filter));
 	const aantalWoorden = $derived(woorden().length);
@@ -64,12 +81,12 @@
 			{/each}
 		</div>
 		<ul class="lijst">
-			{#each zichtbaar as n (n.id)}
+			{#each zichtbaar.slice(0, 300) as n (n.id)}
 				<li><a href="/taal/{n.id}"><img src={n.hoes} alt="" loading="lazy" /><span><strong>{n.titel}</strong><small>{n.artiest} · {TALEN[n.taal ?? ''] ?? 'taal onbekend'}</small></span></a></li>
 			{/each}
 		</ul>
 	{:else}
-		<p class="zacht">Nummers die je opent, komen hier te staan, gegroepeerd per taal. Zodra je Deezer-bibliotheek is geïmporteerd, staat alles hier vanzelf.</p>
+		<p class="zacht">Nummers die je opent, komen hier te staan, gegroepeerd per taal. Zodra je Deezer-bibliotheek is <a href="/muziek/import">geïmporteerd</a>, staat alles hier vanzelf.</p>
 	{/if}
 </main>
 

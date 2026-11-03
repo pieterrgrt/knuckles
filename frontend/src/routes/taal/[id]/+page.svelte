@@ -61,6 +61,8 @@
 		if (!data) return;
 		const huidig = opslag.get<Record<string, unknown>>(`nummer:${id}`, {});
 		opslag.zet(`nummer:${id}`, { ...huidig, taal: t || null, eigenTaal: true });
+		// ook in de bibliotheek, zodat profiel en filters het weten
+		void fetch(`/api/bibliotheek/nummer/${id}/taal`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ taal: t || null }) });
 	}
 
 	async function speel() {

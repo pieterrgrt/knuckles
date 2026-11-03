@@ -50,3 +50,11 @@ Popmuziek en dancemuziek bouwen in blokken: 4 maten vormen een frase, 8 of 16 ma
 ```vraag
 {"vraag": "Wat is four-on-the-floor?", "opties": ["Bas op elke tel in 4/4", "Vier maten per frase", "Een maat van vier achtsten"], "goed": 0, "uitleg": "De bassdrum op alle vier de tellen: de basis van disco en house."}
 ```
+
+## In jouw muziek
+
+Nummers uit je bibliotheek rond het tempo van house (118–130 bpm). Tik mee op de bassdrum.
+
+```mijnmuziek
+{"titel": "118–130 bpm", "tempoMin": 118, "tempoMax": 130}
+```

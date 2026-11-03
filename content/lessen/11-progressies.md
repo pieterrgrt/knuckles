@@ -46,6 +46,18 @@ De mineur-tegenhanger van de pop-progressie, met dezelfde vier akkoorden als vi�
 {"label": "i – VI – III – VII", "akkoorden": ["Am", "F", "C", "G"], "tempo": 90}
 ```
 
+## In jouw muziek
+
+Uit je bibliotheek, voor zover de analyse het patroon in het fragment duidelijk hoort. Speel het fragment en tel mee: waar komt het eerste akkoord terug?
+
+```mijnmuziek
+{"titel": "I – V – vi – IV (en rotaties)", "progressie": ["I–V–vi–IV", "I–vi–IV–V"]}
+```
+
+```mijnmuziek
+{"titel": "i – VI – III – VII", "progressie": ["i–VI–III–VII"]}
+```
+
 ## Hoe je ze herkent
 
 Let eerst op het **eerste** akkoord (majeur of mineur?), dan op de **bas**: daalt die stap voor stap (andalusisch), springt die in kwinten (ii–V–I), of gaat het heen en weer? De oefening *Progressies* begint met twee duidelijk verschillende reeksen.

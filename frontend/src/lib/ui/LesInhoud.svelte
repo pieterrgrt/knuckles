@@ -9,6 +9,7 @@
 	import SpeelKnop from './SpeelKnop.svelte';
 	import Vraag from './Vraag.svelte';
 	import TrackBlok from './TrackBlok.svelte';
+	import MijnMuziek from './MijnMuziek.svelte';
 
 	let { bron }: { bron: string } = $props();
 	let doos: HTMLElement;
@@ -40,7 +41,8 @@
 				speel: () => mount(SpeelKnop, { target: el, props }),
 				vraag: () => mount(Vraag, { target: el, props }),
 				ritme: () => mount(Ritme, { target: el, props }),
-				track: () => mount(TrackBlok, { target: el, props })
+				track: () => mount(TrackBlok, { target: el, props }),
+				mijnmuziek: () => mount(MijnMuziek, { target: el, props })
 			};
 			const c = makers[el.dataset.soort ?? '']?.();
 			if (c) gemount.push(c);

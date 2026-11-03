@@ -12,8 +12,8 @@ services:
       - ./content:/app/content:ro             # lessen aanpassen zonder nieuwe image
     ports:
       - "127.0.0.1:8094:8000"
-    mem_limit: 256m
-    cpus: 0.5
+    mem_limit: 512m                         # API ±60 MB + analyse-subproces ±200 MB piek
+    cpus: 1.0                               # analyse draait met nice 10: de API gaat voor
     logging:
       driver: json-file
       options: { max-size: "5m", max-file: "3" }

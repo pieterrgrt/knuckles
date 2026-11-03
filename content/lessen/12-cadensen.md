@@ -43,3 +43,11 @@ Klassieke melodieën bestaan vaak uit twee frasen van vier maten: de eerste eind
 ```vraag
 {"vraag": "G7 → Am in C-majeur is een…", "opties": ["bedrieglijke cadens", "plagale cadens", "authentieke cadens"], "goed": 0, "uitleg": "V7 → vi in plaats van het verwachte I."}
 ```
+
+## In jouw muziek
+
+De Andalusische cadens als lus, uit je eigen bibliotheek:
+
+```mijnmuziek
+{"titel": "i – VII – VI – V", "progressie": ["i–VII–VI–V"]}
+```

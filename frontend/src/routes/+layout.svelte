@@ -57,6 +57,7 @@
 
 	const NAV = [
 		{ href: '/', label: 'Vandaag', icoon: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zm0 6a3 3 0 1 1 0 6a3 3 0 0 1 0-6z' },
+		{ href: '/muziek', label: 'Muziek', icoon: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0z' },
 		{ href: '/leren', label: 'Theorie', icoon: 'M3 5h18v14H3zM8 5v9M13 5v9M18 5v9M6.5 5v5M11.5 5v5' },
 		{ href: '/taal', label: 'Taal', icoon: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5' },
 		{ href: '/dj', label: "DJ", icoon: 'M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0zM10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0zM18 4l3 3' },
@@ -66,7 +67,8 @@
 		if (pad === '/') return '/';
 		if (pad.startsWith('/dj') || pad.startsWith('/oefenen/dj-')) return '/dj';
 		if (pad.startsWith('/leren/')) return inhoud.padVan(pad.slice(7)) === 'dj' ? '/dj' : '/leren';
-		if (pad.startsWith('/leren') || pad.startsWith('/oefenen') || pad.startsWith('/instrument')) return '/leren';
+		if (pad.startsWith('/leren') || pad.startsWith('/oefenen') || pad.startsWith('/instrument') || pad.startsWith('/stijlen')) return '/leren';
+		if (pad.startsWith('/muziek')) return '/muziek';
 		if (pad.startsWith('/taal')) return '/taal';
 		return '/meer';
 	}
@@ -108,7 +110,7 @@
 		border-top: 1px solid var(--lijn);
 		padding: 0.4rem 0.3rem calc(env(safe-area-inset-bottom) + 0.3rem);
 	}
-	nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--zacht); font-size: 0.68rem; font-weight: 600; padding: 0.2rem 0.5rem; min-width: 56px; }
+	nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--zacht); font-size: 0.68rem; font-weight: 600; padding: 0.2rem 0.5rem; min-width: 50px; }
 	nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 	nav a.actief { color: var(--inkt); }
 	nav a.actief svg { stroke: var(--rood); }

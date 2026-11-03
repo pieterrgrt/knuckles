@@ -25,6 +25,7 @@ class Settings:
     llm_budget_usd: float
     kalk_url: str
     kalk_token: str
+    wk_inbox_url: str
 
 
 @lru_cache
@@ -44,4 +45,5 @@ def get_settings() -> Settings:
         llm_budget_usd=float(e("KN_LLM_BUDGET_USD", "") or 5),
         kalk_url=e("KN_KALK_URL", "") or "https://kammer.regoort.me/api/calque/kalk/woorden",
         kalk_token=e("KN_KALK_TOKEN", ""),
+        wk_inbox_url=e("KN_WK_INBOX_URL", "") or "https://kammer.regoort.me/api/inbox/import",
     )

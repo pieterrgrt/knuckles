@@ -46,3 +46,15 @@ Om die sprong in een melodie te vermijden, verhoog je óók de 6: F♯ en G♯. 
 ```vraag
 {"vraag": "Wat onderscheidt harmonisch mineur van natuurlijk mineur?", "opties": ["Verhoogde 3", "Verhoogde 7", "Verlaagde 2"], "goed": 1, "uitleg": "De verhoogde 7 geeft een leidtoon naar de tonica."}
 ```
+
+## In jouw muziek
+
+Nummers uit je bibliotheek die volgens de analyse zeker in mineur staan. Luister of je het "donkere" karakter hoort, en vergelijk met een nummer in majeur.
+
+```mijnmuziek
+{"titel": "Mineur", "modus": "mineur", "zeker": 0.7}
+```
+
+```mijnmuziek
+{"titel": "Majeur", "modus": "majeur", "zeker": 0.7, "max": 3}
+```

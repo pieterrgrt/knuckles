@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	let { items }: { items: { href: string; label: string }[] } = $props();
-	const actief = (href: string) => page.url.pathname === href || (href !== '/dj' && page.url.pathname.startsWith(href + '/'));
+	const actief = (href: string) => page.url.pathname === href || (!['/dj', '/muziek'].includes(href) && page.url.pathname.startsWith(href + '/'));
 </script>
 
 <nav class="sub">

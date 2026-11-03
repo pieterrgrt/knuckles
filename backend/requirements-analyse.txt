@@ -1,0 +1,1 @@
+essentia==2.1b6.dev1389  # audio-analyse (fase 3); draait als subproces, zie app/analyse.py

@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import time
+from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+import httpx
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-from . import bronnen, content, db, sso, taal
+from . import aanbevelingen, analyse, analyse_kern, bibliotheek, bronnen, content, db, sso, taal, werker
 from .auth import EIGENAAR, require_user, verify_password
 from .config import get_settings
 
@@ -45,6 +47,23 @@ class KalkWoord(BaseModel):
     artiest: str = ""
 
 
+class DeezerProfiel(BaseModel):
+    invoer: str
+
+
+class Oordeel(BaseModel):
+    soort: str  # like | skip | wis
+
+
+class EigenTaal(BaseModel):
+    taal: str | None = None
+
+
+class Kaarten(BaseModel):
+    formaat: str
+    items: list[dict]
+
+
 _pogingen: dict[str, list[float]] = {}
 
 
@@ -57,7 +76,13 @@ def _te_vaak(ip: str) -> bool:
 
 def create_app() -> FastAPI:
     s = get_settings()
-    app = FastAPI(title="Knuckles", docs_url=None, redoc_url=None, openapi_url=None)
+    @asynccontextmanager
+    async def levensloop(_app):
+        werker.start(s.data_dir)
+        yield
+        werker.stop()
+
+    app = FastAPI(title="Knuckles", docs_url=None, redoc_url=None, openapi_url=None, lifespan=levensloop)
     app.add_middleware(SsoMiddleware)
     # Middleware die later wordt toegevoegd draait eerder: sessies moeten er zijn vóór SSO.
     app.add_middleware(
@@ -185,6 +210,178 @@ def create_app() -> FastAPI:
             uitgaven = taal.maand_uitgaven(con)
         return {"model": s.claude_model, "uitgaven_30d": round(uitgaven, 4), "budget": s.llm_budget_usd,
                 "vertalen_kan": bool(s.anthropic_api_key), "kalk_kan": len(s.kalk_token) >= 24}
+
+    # ---------- Bibliotheek (fase 1) ----------
+    @app.get("/api/bibliotheek/status")
+    def bib_status(_: str = Depends(require_user)):
+        with db.verbind(s.data_dir) as con:
+            st = bibliotheek.status(con)
+        return st | {"taak": werker.taak_status(), "analyse_kan": analyse.beschikbaar()}
+
+    @app.post("/api/bibliotheek/deezer")
+    def bib_deezer(body: DeezerProfiel, _: str = Depends(require_user)):
+        uid = bibliotheek.profiel_id(body.invoer)
+        if not uid:
+            raise HTTPException(422, "Vul je Deezer-gebruikers-ID of de link naar je profiel in.")
+
+        def taak(voortgang):
+            with db.verbind(s.data_dir) as con:
+                uit = bibliotheek.importeer_profiel(con, uid, voortgang)
+                db.zet_instelling(con, "kandidaten_vuil", True)
+                return uit
+
+        if not werker.start_taak("deezer", taak):
+            raise HTTPException(409, "Er loopt al een import.")
+        return {"gestart": True, "id": uid}
+
+    @app.post("/api/bibliotheek/export")
+    async def bib_export(bestand: UploadFile = File(...), _: str = Depends(require_user)):
+        inhoud = await bestand.read()
+        if len(inhoud) > 100_000_000:
+            raise HTTPException(413, "Bestand te groot (max. 100 MB).")
+        try:
+            with db.verbind(s.data_dir) as con:
+                uit = bibliotheek.importeer_export(con, bestand.filename or "export.xlsx", inhoud)
+        except (ValueError, KeyError) as exc:
+            raise HTTPException(422, f"Kon het bestand niet lezen: {exc}") from exc
+        except Exception as exc:  # zipfile/openpyxl-fouten bij een kapot bestand
+            raise HTTPException(422, f"Kon het bestand niet lezen ({type(exc).__name__}).") from exc
+        finally:
+            del inhoud  # de export zelf bewaren we niet
+        werker.wek()
+        return uit
+
+    @app.post("/api/bibliotheek/opnieuw")
+    def bib_opnieuw(_: str = Depends(require_user)):
+        """Mislukte koppelingen, verrijkingen en analyses nog eens proberen."""
+        with db.verbind(s.data_dir) as con:
+            a = con.execute("UPDATE import_rij SET status='open' WHERE status='onbekend'").rowcount
+            b = con.execute("UPDATE track SET verrijkt=0 WHERE verrijkt=-1").rowcount
+            c = con.execute("DELETE FROM analyse WHERE status='fout'").rowcount
+        werker.wek()
+        return {"koppelen": a, "verrijken": b, "analyseren": c}
+
+    @app.get("/api/bibliotheek/lijsten")
+    def bib_lijsten(_: str = Depends(require_user)):
+        with db.verbind(s.data_dir) as con:
+            return {"lijsten": bibliotheek.lijsten(con)}
+
+    @app.get("/api/bibliotheek/tracks")
+    def bib_tracks(lijst: int | None = None, _: str = Depends(require_user)):
+        with db.verbind(s.data_dir) as con:
+            ts = bibliotheek.tracks(con, lijst=lijst)
+        for t in ts:
+            t["camelot"] = aanbevelingen.camelot(t["toon"], t["modus"]) if (t["toon_zeker"] or 0) >= 0.5 else None
+        return {"nummers": ts}
+
+    @app.get("/api/bibliotheek/profiel")
+    def bib_profiel(_: str = Depends(require_user)):
+        with db.verbind(s.data_dir) as con:
+            return bibliotheek.profiel(con)
+
+    def _nummer(con, track_id: int) -> dict:
+        ts = bibliotheek.tracks(con, alleen_bib=False, ids=[track_id])
+        if not ts:
+            t = bronnen.track_ruw(track_id)
+            if not t:
+                raise HTTPException(404, "Onbekend nummer")
+            bibliotheek.bewaar_track(con, bronnen.volledig(t))
+            ts = bibliotheek.tracks(con, alleen_bib=False, ids=[track_id])
+        t = ts[0]
+        t["in_bibliotheek"] = bool(t["lijsten"]) or t["beurten"] > 0
+        t["camelot"] = aanbevelingen.camelot(t["toon"], t["modus"]) if (t["toon_zeker"] or 0) >= 0.5 else None
+        naam, les = None, None
+        if t["progressie"]:
+            naam, les = analyse_kern.BEKEND.get(tuple(t["progressie"].split("–")), (None, None))
+        t["progressie_naam"], t["progressie_les"] = naam, les
+        o = con.execute("SELECT soort FROM oordeel WHERE track_id=?", (track_id,)).fetchone()
+        t["oordeel"] = o[0] if o else None
+        t["analyse_kan"] = analyse.beschikbaar()
+        return t
+
+    @app.get("/api/bibliotheek/nummer/{track_id}")
+    def bib_nummer(track_id: int, _: str = Depends(require_user)):
+        try:
+            with db.verbind(s.data_dir) as con:
+                return _nummer(con, track_id)
+        except bronnen.BronFout as exc:
+            raise HTTPException(502, str(exc)) from exc
+
+    @app.post("/api/bibliotheek/nummer/{track_id}/analyse")
+    def bib_analyse(track_id: int, _: str = Depends(require_user)):
+        """Nu meteen analyseren (en verrijken als dat nog niet gebeurd is). Duurt een paar seconden."""
+        if not analyse.beschikbaar():
+            raise HTTPException(503, "Audio-analyse is op deze server niet beschikbaar (essentia ontbreekt).")
+        try:
+            with db.verbind(s.data_dir) as con:
+                _nummer(con, track_id)
+                con.commit()
+                if con.execute("SELECT verrijkt FROM track WHERE id=?", (track_id,)).fetchone()[0] == 0:
+                    werker.verrijk(con, track_id)
+                    con.commit()
+                werker.analyseer(con, track_id)
+                return _nummer(con, track_id)
+        except bronnen.BronFout as exc:
+            raise HTTPException(502, str(exc)) from exc
+
+    @app.post("/api/bibliotheek/nummer/{track_id}/taal")
+    def bib_taal(track_id: int, body: EigenTaal, _: str = Depends(require_user)):
+        with db.verbind(s.data_dir) as con:
+            if body.taal:
+                con.execute("UPDATE track SET taal=?, taal_bron='eigen', taal_zeker=1 WHERE id=?",
+                            (body.taal, track_id))
+            else:
+                con.execute("UPDATE track SET taal_bron=NULL, verrijkt=0 WHERE id=?", (track_id,))
+        werker.wek()
+        return {"ok": True}
+
+    # ---------- Ontdekken ----------
+    @app.get("/api/ontdek")
+    def ontdek(taal: str | None = None, genre: str | None = None, decennium: int | None = None,
+               camelot: str | None = None, tempo_min: float | None = None, tempo_max: float | None = None,
+               _: str = Depends(require_user)):
+        with db.verbind(s.data_dir) as con:
+            uit = aanbevelingen.lijst(con, taal or None, genre or None, decennium, camelot or None,
+                                      tempo_min, tempo_max)
+            uit["berekend"] = db.instelling(con, "kandidaten_t", 0)
+            uit["vuil"] = db.instelling(con, "kandidaten_vuil", False)
+        return uit
+
+    @app.post("/api/ontdek/ververs")
+    def ontdek_ververs(_: str = Depends(require_user)):
+        with db.verbind(s.data_dir) as con:
+            db.zet_instelling(con, "kandidaten_vuil", True)
+            db.zet_instelling(con, "kandidaten_t", 0)
+        werker.wek()
+        return {"ok": True}
+
+    @app.post("/api/ontdek/{track_id}")
+    def ontdek_oordeel(track_id: int, body: Oordeel, _: str = Depends(require_user)):
+        if body.soort not in ("like", "skip", "wis"):
+            raise HTTPException(422, "soort: like, skip of wis")
+        with db.verbind(s.data_dir) as con:
+            if body.soort == "wis":
+                aanbevelingen.wis_oordeel(con, track_id)
+            else:
+                aanbevelingen.oordeel(con, track_id, body.soort)
+        werker.wek()
+        return {"ok": True}
+
+    # ---------- Kaarten naar Wunderkammer (fase 6) ----------
+    @app.post("/api/kaarten/wunderkammer")
+    def kaarten_wk(body: Kaarten, _: str = Depends(require_user)):
+        if body.formaat != "knuckles-kaarten/1":
+            raise HTTPException(422, "Onbekend formaat")
+        if len(s.kalk_token) < 24:
+            raise HTTPException(503, "Wunderkammer is niet gekoppeld: zet KN_KALK_TOKEN (de WK_API_TOKEN daar).")
+        try:
+            r = httpx.post(s.wk_inbox_url, json={"items": body.items, "domain": "muziek", "source": "knuckles"},
+                           headers={"Authorization": f"Bearer {s.kalk_token}"}, timeout=30)
+        except httpx.HTTPError as exc:
+            raise HTTPException(502, f"Wunderkammer is niet bereikbaar: {exc}") from exc
+        if r.status_code >= 400:
+            raise HTTPException(502, f"Wunderkammer weigerde de kaarten (HTTP {r.status_code}).")
+        return r.json()
 
     static = s.static_dir
 
