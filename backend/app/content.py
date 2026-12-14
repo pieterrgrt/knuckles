@@ -1,6 +1,7 @@
 """Lesinhoud uit /content: leerpad.json (volgorde theorie), leerpad-<naam>.json (andere paden, bv. dj),
 lessen/*.md (front matter + markdown),
-oefeningen.json (niveaus voor gehoortraining), stijlen.json (stijlen, componisten, genres en de quiz). Opnieuw ingelezen zodra een bestand verandert,
+oefeningen.json (niveaus voor gehoortraining), stijlen.json (stijlen, componisten, genres en de quiz).
+Opnieuw ingelezen zodra een bestand verandert,
 dus na `git pull` hoeft er niets herstart te worden."""
 
 from __future__ import annotations
