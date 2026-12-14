@@ -44,6 +44,23 @@ Op Pieters verzoek naar voren gehaald, vóór de Deezer-import.
 - Navigatie nu: Vandaag · Theorie (Lessen/Oefenen/Instrument) · Taal · DJ · Meer.
 - Setplanner wacht op de bibliotheek (toonsoort en tempo per nummer).
 
+## Last.fm en deploy van fase 1–5 (14 november 2026)
+
+- Fase 1–5 (commits van 2–3 november) stonden nog niet live: de container was van 1 november. Opnieuw gebouwd en
+  gestart; de database krijgt de nieuwe tabellen vanzelf (`CREATE TABLE IF NOT EXISTS`).
+- **Last.fm** als bron, alleen met `KN_LASTFM_KEY` in `.env` (gratis: https://www.last.fm/api/account/create).
+  Zonder sleutel toont Muziek › Importeren hoe je hem aanzet.
+  - Import (`bibliotheek.importeer_lastfm`): loved tracks → lijst "Loved (Last.fm)" (weegt als favorieten),
+    scrobbles → luisterbeurten. Beide gaan via `import_rij`, de werker koppelt ze aan Deezer (op naam, Last.fm heeft
+    geen ISRC). Een volgende import haalt alleen scrobbles na de laatste op (`instelling.lastfm_gebruiker.tot`).
+  - Dubbele beurten: `voeg_luister` negeert hetzelfde nummer binnen 5 minuten, zodat de Deezer-export en
+    Last.fm-scrobbles van dezelfde beurt niet dubbel tellen.
+  - Aanbevelingen: naast Deezer `related` ook `artist.getSimilar` van Last.fm (match × gewicht van het zaad), via
+    `/search/artist` naar een Deezer-artiest. Uitleg zegt welke bron het noemde. Valt Last.fm uit, dan gaat het door
+    met alleen Deezer.
+- Fase-6-werk (kaarten, `frontend/src/lib/kaarten.ts`, half af sinds 3 november) staat in `git stash` en is niet
+  meegedeployd.
+
 ## Nog niet gedaan / volgende stappen
 
 1. **SPEC.md** (datamodel, schermen, fases, acceptatiecriteria) schrijven en laten goedkeuren. De brief vroeg dat

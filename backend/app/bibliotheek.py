@@ -107,6 +107,51 @@ def _vervang_lijst(con, lid: int, items: list[tuple[dict, int | None]]) -> None:
         zet_in_lijst(con, lid, t["id"], toegevoegd)
 
 
+# ---------- Last.fm ----------
+
+
+def lastfm_naam(invoer: str) -> str | None:
+    """'pieter', 'https://www.last.fm/user/pieter' of 'last.fm/nl/user/pieter/library' → 'pieter'."""
+    invoer = invoer.strip()
+    m = re.search(r"last\.fm/(?:[a-z]{2}/)?user/([^/?#\s]+)", invoer, re.I)
+    if m:
+        return m.group(1)
+    return invoer if re.fullmatch(r"[A-Za-z][\w.-]{1,30}", invoer) else None
+
+
+def importeer_lastfm(con, naam: str, voortgang=lambda tekst: None) -> dict:
+    """Loved tracks (als lijst) en de luistergeschiedenis. Een tweede import haalt alleen nieuwe scrobbles op."""
+    gebruiker = bronnen.lastfm_gebruiker(naam)
+    if not gebruiker:
+        raise bronnen.BronFout("Dit Last.fm-account bestaat niet.")
+    naam = gebruiker["naam"]
+    vorige = db.instelling(con, "lastfm_gebruiker") or {}
+    vanaf = vorige.get("tot") if (vorige.get("naam") or "").lower() == naam.lower() else None
+    stats = {"naam": naam, "loved": 0, "scrobbles": 0, "nieuw": 0}
+
+    voortgang("Loved tracks ophalen…")
+    lid = lijst_id(con, "Loved (Last.fm)", "lastfm", f"lastfm:{naam.lower()}:loved")
+    for n in bronnen.lastfm_loved(naam):
+        stats["nieuw"] += rij_toevoegen(con, None, n["titel"], n["artiest"], n["album"], lid, n["t"]) == "nieuw"
+        stats["loved"] += 1
+    con.commit()
+
+    tot = vanaf or 0
+    for pagina, totaal, nummers in bronnen.lastfm_scrobbles(naam, vanaf):
+        voortgang(f"Scrobbles: pagina {pagina} van {totaal}")
+        for n in nummers:
+            stats["nieuw"] += rij_toevoegen(con, None, n["titel"], n["artiest"], n["album"], None, n["t"],
+                                            "last.fm") == "nieuw"
+            stats["scrobbles"] += 1
+            tot = max(tot, n["t"])
+        con.commit()
+    # 'tot' pas na een volledige run: bij een afgebroken import begint de volgende weer vooraan (dubbele
+    # beurten vallen dan weg in rij_toevoegen en voeg_luister)
+    db.zet_instelling(con, "lastfm_gebruiker", {"naam": naam, "t": int(time.time()), "tot": tot,
+                                                "scrobbles": gebruiker["scrobbles"]})
+    return stats
+
+
 # ---------- AVG-export ----------
 
 KOLOMMEN = {
@@ -228,6 +273,39 @@ def _sleutel(isrc: str | None, artiest: str, titel: str) -> str:
     return f"isrc:{isrc.upper()}" if isrc else f"naam:{bronnen._norm(artiest)}|{bronnen._norm(titel)}"
 
 
+def rij_toevoegen(con, isrc: str | None, titel: str, artiest: str, album: str, lid: int | None,
+                  moment: int | None, platform: str = "") -> str:
+    """Eén nummer uit een import in `import_rij` (de werker koppelt het later aan Deezer). Zonder lijst is het een
+    luisterbeurt op `moment`. Geeft 'nieuw' of 'bekend'."""
+    sleutel = _sleutel(isrc, artiest, titel) + (f"|lijst:{lid}" if lid else "|geschiedenis")
+    bestaand = con.execute("SELECT id, momenten, track_id FROM import_rij WHERE sleutel=?", (sleutel,)).fetchone()
+    if bestaand:
+        if not lid and moment:
+            momenten = set(json.loads(bestaand[1])) | {moment}
+            con.execute("UPDATE import_rij SET momenten=? WHERE id=?", (json.dumps(sorted(momenten)), bestaand[0]))
+            if bestaand[2]:  # al gekoppeld: direct als luisterbeurt
+                voeg_luister(con, bestaand[2], moment, platform)
+        return "bekend"
+    con.execute(
+        """INSERT INTO import_rij (sleutel, isrc, titel, artiest, album, lijst_id, toegevoegd, momenten)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+        (sleutel, isrc, titel, artiest, album, lid, moment if lid else None,
+         json.dumps([moment] if moment and not lid else [])),
+    )
+    return "nieuw"
+
+
+DUBBEL = 300  # seconden: zelfde nummer binnen 5 minuten is dezelfde beurt (bv. Deezer-export én Last.fm-scrobble)
+
+
+def voeg_luister(con, track_id: int, moment: int, platform: str = "") -> bool:
+    if con.execute("SELECT 1 FROM luister WHERE track_id=? AND t BETWEEN ? AND ?",
+                   (track_id, moment - DUBBEL, moment + DUBBEL)).fetchone():
+        return False
+    con.execute("INSERT INTO luister (track_id, t, platform) VALUES (?, ?, ?)", (track_id, moment, platform[:40]))
+    return True
+
+
 def importeer_export(con, naam: str, inhoud: bytes) -> dict:
     """Leest de export in `import_rij` (en lijsten). De werker koppelt daarna. Geeft een verslag per tabblad."""
     verslag = []
@@ -269,26 +347,8 @@ def importeer_export(con, naam: str, inhoud: bytes) -> dict:
             else:
                 lnaam = str(veld("lijst") or tabblad).strip() or tabblad
                 lid = lijst_id(con, lnaam, "export", f"export:lijst:{lnaam.lower()}")
-            sleutel = _sleutel(isrc, artiest, titel) + (f"|lijst:{lid}" if lid else "|geschiedenis")
-            bestaand = con.execute("SELECT id, momenten, track_id FROM import_rij WHERE sleutel=?",
-                                   (sleutel,)).fetchone()
-            if bestaand:
-                if soort == "geschiedenis" and moment:
-                    momenten = set(json.loads(bestaand[1])) | {moment}
-                    con.execute("UPDATE import_rij SET momenten=? WHERE id=?",
-                                (json.dumps(sorted(momenten)), bestaand[0]))
-                    if bestaand[2]:  # al gekoppeld: direct als luisterbeurt
-                        con.execute("INSERT OR IGNORE INTO luister (track_id, t, platform) VALUES (?, ?, ?)",
-                                    (bestaand[2], moment, str(veld("platform") or "")[:40]))
-                geteld["bekend"] += 1
-                continue
-            con.execute(
-                """INSERT INTO import_rij (sleutel, isrc, titel, artiest, album, lijst_id, toegevoegd, momenten)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                (sleutel, isrc, titel, artiest, str(veld("album") or "").strip(), lid,
-                 moment if lid else None, json.dumps([moment] if moment and not lid else [])),
-            )
-            geteld["nieuw"] += 1
+            geteld[rij_toevoegen(con, isrc, titel, artiest, str(veld("album") or "").strip(), lid, moment,
+                                 str(veld("platform") or ""))] += 1
         totaal.update(geteld)
         velden = ", ".join(sorted(kop))
         verslag.append({"tabblad": tabblad, "soort": soort, "regels": len(rijen) - start, **geteld,
@@ -311,7 +371,7 @@ def koppel_rij(con, rij: dict) -> str:
     if rij["lijst_id"]:
         zet_in_lijst(con, rij["lijst_id"], tid, rij["toegevoegd"])
     for moment in json.loads(rij["momenten"] or "[]"):
-        con.execute("INSERT OR IGNORE INTO luister (track_id, t) VALUES (?, ?)", (tid, moment))
+        voeg_luister(con, tid, moment)
     con.execute("UPDATE import_rij SET status='gekoppeld', track_id=? WHERE id=?", (tid, rij["id"]))
     return "gekoppeld"
 
@@ -398,6 +458,8 @@ def status(con) -> dict:
         "kandidaten": q("SELECT COUNT(*) FROM kandidaat"),
         "deezer": db.instelling(con, "deezer_gebruiker"),
         "export": db.instelling(con, "laatste_export"),
+        "lastfm": db.instelling(con, "lastfm_gebruiker"),
+        "lastfm_kan": bronnen.lastfm_kan(),
     }
 
 
@@ -412,7 +474,7 @@ def gewichten(con) -> dict[int, float]:
 
     w: dict[int, float] = Counter()
     for tid, bron in con.execute("SELECT i.track_id, l.bron FROM in_lijst i JOIN lijst l ON l.id = i.lijst_id"):
-        w[tid] += 2.0 if bron in ("favorieten", "export") else 1.0
+        w[tid] += 2.0 if bron in ("favorieten", "export", "lastfm") else 1.0
     for tid, n in con.execute("SELECT track_id, COUNT(*) FROM luister GROUP BY track_id"):
         w[tid] += 1 + math.log2(n)
     return dict(w)

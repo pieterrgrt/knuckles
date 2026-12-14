@@ -23,7 +23,7 @@ BACKEND = Path(__file__).resolve().parents[1]
 _stop = threading.Event()
 _wakker = threading.Event()
 _thread: threading.Thread | None = None
-_taak: dict = {"naam": None, "tekst": "", "fout": None, "uitkomst": None}
+_taak: dict = {"naam": None, "laatste": None, "tekst": "", "fout": None, "uitkomst": None}
 _mislukt: dict[tuple[str, int], int] = {}
 MAX_POGINGEN = 3
 MAX_KANDIDATEN_ANALYSE = 300
@@ -37,7 +37,7 @@ def start_taak(naam: str, fn) -> bool:
     """Een losse, langere taak (bv. profielimport) in een eigen thread. Eén tegelijk."""
     if _taak["naam"]:
         return False
-    _taak.update(naam=naam, tekst="Bezig…", fout=None, uitkomst=None)
+    _taak.update(naam=naam, laatste=naam, tekst="Bezig…", fout=None, uitkomst=None)
 
     def draai():
         try:

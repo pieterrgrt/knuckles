@@ -9,11 +9,17 @@
 		bibliotheek: number; lijsten: number; luisterbeurten: number; te_koppelen: number; onbekend: number;
 		te_verrijken: number; te_analyseren: number; geanalyseerd: number; kandidaten: number; analyse_kan: boolean;
 		deezer: { id: number; naam: string; t: number } | null;
+		lastfm: { naam: string; t: number; scrobbles: number } | null;
+		lastfm_kan: boolean;
 		export: { naam: string; t: number; verslag: Verslag[] } | null;
-		taak: { naam: string | null; tekst: string; fout: string | null; uitkomst: { naam: string; lijsten: number; nummers: number } | null };
+		taak: {
+			naam: string | null; laatste: string | null; tekst: string; fout: string | null;
+			uitkomst: { naam: string; lijsten?: number; nummers?: number; loved?: number; scrobbles?: number; nieuw?: number } | null;
+		};
 	}
 	let st = $state<Status | null>(null);
 	let invoer = $state('');
+	let lfm = $state('');
 	let bezig = $state(false);
 	let fout = $state('');
 	let verslag = $state<Verslag[] | null>(null);
@@ -23,6 +29,7 @@
 		try {
 			st = await api<Status>('/api/bibliotheek/status');
 			if (!invoer && st.deezer) invoer = String(st.deezer.id);
+			if (!lfm && st.lastfm) lfm = st.lastfm.naam;
 		} catch (e) {
 			fout = e instanceof Error ? e.message : 'Status ophalen mislukt';
 		}
@@ -38,6 +45,16 @@
 		fout = '';
 		try {
 			await api('/api/bibliotheek/deezer', { json: { invoer } });
+			await ververs();
+		} catch (e) {
+			fout = e instanceof Error ? e.message : 'Mislukt';
+		}
+	}
+	async function lastfm(e: SubmitEvent) {
+		e.preventDefault();
+		fout = '';
+		try {
+			await api('/api/bibliotheek/lastfm', { json: { invoer: lfm } });
 			await ververs();
 		} catch (e) {
 			fout = e instanceof Error ? e.message : 'Mislukt';
@@ -85,9 +102,26 @@
 			<button class="knop-rand" disabled={!!st?.taak.naam || !invoer.trim()}>{st?.taak.naam === 'deezer' ? 'Bezig…' : 'Importeren'}</button>
 		</form>
 		{#if st?.taak.naam === 'deezer'}<p class="zacht">{st.taak.tekst}</p>{/if}
-		{#if st?.taak.fout}<p class="fout">{st.taak.fout}</p>{/if}
-		{#if st?.taak.uitkomst}<p class="goed">Klaar: {st.taak.uitkomst.lijsten} afspeellijsten en {st.taak.uitkomst.nummers} plaatsingen van {st.taak.uitkomst.naam}.</p>
+		{#if st?.taak.laatste === 'deezer' && st.taak.fout}<p class="fout">{st.taak.fout}</p>{/if}
+		{#if st?.taak.laatste === 'deezer' && st.taak.uitkomst}<p class="goed">Klaar: {st.taak.uitkomst.lijsten} afspeellijsten en {st.taak.uitkomst.nummers} plaatsingen van {st.taak.uitkomst.naam}.</p>
 		{:else if st?.deezer}<p class="zacht klein">Laatst: {st.deezer.naam} ({st.deezer.id}), {datum(st.deezer.t)}.</p>{/if}
+	</section>
+
+	<section class="kaart">
+		<h2>Last.fm</h2>
+		{#if st && !st.lastfm_kan}
+			<p class="zacht">Staat uit. Maak een gratis API-sleutel aan op <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">last.fm/api</a> en zet die als <code>KN_LASTFM_KEY</code> in <code>.env</code> op de server.</p>
+		{:else}
+			<p class="zacht">Je complete luistergeschiedenis (scrobbles, ook van andere apps dan Deezer) en je loved tracks. Daarnaast gebruiken de aanbevelingen dan ook de vergelijkbare artiesten volgens Last.fm. Opnieuw importeren haalt alleen de nieuwe scrobbles op.</p>
+			<form onsubmit={lastfm}>
+				<input bind:value={lfm} placeholder="Gebruikersnaam of profiellink" autocapitalize="off" autocomplete="off" />
+				<button class="knop-rand" disabled={!!st?.taak.naam || !lfm.trim()}>{st?.taak.naam === 'lastfm' ? 'Bezig…' : 'Importeren'}</button>
+			</form>
+			{#if st?.taak.naam === 'lastfm'}<p class="zacht">{st.taak.tekst}</p>{/if}
+			{#if st?.taak.laatste === 'lastfm' && st.taak.fout}<p class="fout">{st.taak.fout}</p>{/if}
+			{#if st?.taak.laatste === 'lastfm' && st.taak.uitkomst}<p class="goed">Klaar: {st.taak.uitkomst.scrobbles} scrobbles en {st.taak.uitkomst.loved} loved tracks van {st.taak.uitkomst.naam}, waarvan {st.taak.uitkomst.nieuw} nummers nieuw; die worden nu aan Deezer gekoppeld.</p>
+			{:else if st?.lastfm}<p class="zacht klein">Laatst: {st.lastfm.naam} ({st.lastfm.scrobbles} scrobbles), {datum(st.lastfm.t)}.</p>{/if}
+		{/if}
 	</section>
 
 	<section class="kaart">
@@ -132,6 +166,7 @@
 <style>
 	section { margin-bottom: 1rem; }
 	section h2 { margin-top: 0.2rem; }
+	code { font-size: 0.85em; }
 	.zacht { color: var(--zacht); }
 	.klein { font-size: 0.85rem; }
 	.fout { color: var(--fout); }

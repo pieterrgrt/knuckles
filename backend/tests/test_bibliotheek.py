@@ -13,11 +13,12 @@ from app.config import get_settings
 ROOT_CONTENT = __import__("pathlib").Path(__file__).resolve().parents[2] / "content"
 
 # Nepwereld: drie artiesten in de bibliotheek, verwanten, en nummers.
-ARTIESTEN = {1: "Moodymann", 2: "Theo Parrish", 3: "Mina", 10: "Kerri Chandler", 11: "Larry Heard", 12: "Patty Pravo"}
+ARTIESTEN = {1: "Moodymann", 2: "Theo Parrish", 3: "Mina", 10: "Kerri Chandler", 11: "Larry Heard", 12: "Patty Pravo",
+             13: "Ornella Vanoni"}
 TRACKS = {
     101: (1, "Shades of Jae", "USAAA0000101"), 102: (2, "Summertime Is Here", "USAAA0000102"),
     103: (3, "Se telefonando", "ITAAA0000103"), 201: (10, "Rain", None), 202: (10, "Bar A Thym", None),
-    203: (11, "Can You Feel It", None), 204: (12, "La bambola", None),
+    203: (11, "Can You Feel It", None), 204: (12, "La bambola", None), 205: (13, "Senza fine", None),
 }
 VERWANT = {1: [10, 11, 2], 2: [11, 10], 3: [12]}
 
@@ -29,7 +30,41 @@ def dz(tid):
             "release_date": "2001-01-01", "preview": "https://cdn/p.mp3?exp=1", "type": "track"}
 
 
+def lfm(artiest, titel, t=None, album="x"):
+    n = {"name": titel, "artist": {"#text": artiest, "mbid": ""}, "album": {"#text": album}}
+    return n | ({"date": {"uts": str(t)}} if t else {"@attr": {"nowplaying": "true"}})
+
+
+MAART_1 = 1709334600  # 2024-03-01 23:10 UTC: ook in de Deezer-export van _xlsx()
+SCROBBLES = [[lfm("Kerri Chandler", "Rain"), lfm("Moodymann", "Shades of Jae", MAART_1 + 86400 + 1320 + 90),
+              lfm("Theo Parrish", "Summertime Is Here", MAART_1 + 3 * 86400)],
+             [lfm("Moodymann", "Shades of Jae", MAART_1 + 60)]]
+LFM_VERWANT = {"Mina": [("Ornella Vanoni", "0.8"), ("Patty Pravo", "0.5")], "Moodymann": [("Larry Heard", "1")]}
+
+
+def nep_lastfm(p):
+    m = p["method"]
+    if m == "user.getinfo":
+        return {"user": {"name": "Pieter_R", "playcount": "3"}} if p["user"].lower() == "pieter_r" else {
+            "error": 6, "message": "User not found"}
+    if m == "user.getlovedtracks":
+        return {"lovedtracks": {"track": lfm("Mina", "Se telefonando", 1680000000),
+                                "@attr": {"totalPages": "1"}}}
+    if m == "user.getrecenttracks":
+        vanaf = int(p.get("from") or 0)
+        paginas = [[t for t in pag if int((t.get("date") or {}).get("uts", 0)) >= vanaf] for pag in SCROBBLES]
+        paginas = [pag for pag in paginas if any("date" in t for t in pag)] or [[]]
+        return {"recenttracks": {"track": paginas[p["page"] - 1], "@attr": {"totalPages": str(len(paginas))}}}
+    if m == "artist.getsimilar":
+        return {"similarartists": {"artist": [{"name": n, "match": x} for n, x in LFM_VERWANT.get(p["artist"], [])]}}
+    return {"error": 3, "message": "Invalid method"}
+
+
 def nep_get(url, params=None):
+    if url == bronnen.LASTFM:
+        return nep_lastfm(params)
+    if url.endswith("/search/artist"):
+        return {"data": [{"id": a, "name": n} for a, n in ARTIESTEN.items() if n.lower() == params["q"].lower()]}
     if "lrclib" in url:
         return None
     if url.endswith("/user/42"):
@@ -246,3 +281,69 @@ def test_kaarten_zonder_token(client):
     assert r.status_code == 503
     r = client.post("/api/kaarten/wunderkammer", json={"formaat": "iets", "items": []})
     assert r.status_code == 422
+
+
+def test_lastfm_naam_en_namen():
+    assert bibliotheek.lastfm_naam("https://www.last.fm/nl/user/Pieter_R/library") == "Pieter_R"
+    assert bibliotheek.lastfm_naam(" pieter_r ") == "pieter_r"
+    assert bibliotheek.lastfm_naam("niet geldig!") is None
+    assert bronnen.zelfde_naam("Beyoncé", "BEYONCE") and not bronnen.zelfde_naam("坂本龍一", "細野晴臣")
+    assert bronnen.zelfde_naam("坂本龍一", "坂本龍一")
+
+
+def test_lastfm_zonder_sleutel(client):
+    r = client.post("/api/bibliotheek/lastfm", json={"invoer": "pieter_r"})
+    assert r.status_code == 503
+    assert client.get("/api/bibliotheek/status").json()["lastfm_kan"] is False
+
+
+def test_lastfm_import_en_aanbevelingen(client, monkeypatch):
+    monkeypatch.setenv("KN_LASTFM_KEY", "sleutel")
+    get_settings.cache_clear()
+    assert client.post("/api/bibliotheek/lastfm", json={"invoer": "niemand"}).status_code == 200
+    wacht_op_taak()
+    assert "bestaat niet" in werker.taak_status()["fout"]
+
+    client.post("/api/bibliotheek/export", files={"bestand": ("deezer.xlsx", _xlsx(), "x")})
+    r = client.post("/api/bibliotheek/lastfm", json={"invoer": "last.fm/user/pieter_r"})
+    assert r.status_code == 200
+    wacht_op_taak()
+    st = werker.taak_status()
+    assert st["fout"] is None and st["laatste"] == "lastfm"
+    # 'nu bezig' telt niet; Moodymann is wel een nieuwe regel (Last.fm op naam, de export op ISRC)
+    assert st["uitkomst"] == {"naam": "Pieter_R", "loved": 1, "scrobbles": 3, "nieuw": 3}
+    werk_af(client)
+    s = client.get("/api/bibliotheek/status").json()
+    assert s["onbekend"] == 0 and s["lastfm"]["naam"] == "Pieter_R"
+    # export: 3 beurten; Last.fm: twee keer dezelfde beurt binnen 5 minuten, één nieuwe (Theo Parrish)
+    assert s["luisterbeurten"] == 4
+    assert any(li["naam"] == "Loved (Last.fm)" for li in client.get("/api/bibliotheek/lijsten").json()["lijsten"])
+
+    nummers = {n["id"]: n for n in client.get("/api/ontdek").json()["nummers"]}
+    assert "Last.fm-luisteraars van Mina" in nummers[205]["uitleg"]  # alleen Last.fm kent Ornella Vanoni
+    assert "allebei" in nummers[203]["uitleg"]  # Larry Heard: Deezer én Last.fm
+    assert 201 not in nummers  # Kerri Chandler staat al in de bibliotheek
+
+    # tweede keer: alleen nieuwer dan de laatste scrobble
+    client.post("/api/bibliotheek/lastfm", json={"invoer": "Pieter_R"})
+    wacht_op_taak()
+    assert werker.taak_status()["uitkomst"]["scrobbles"] == 0
+    werk_af(client)
+    assert client.get("/api/bibliotheek/status").json()["luisterbeurten"] == 4
+
+
+def test_lastfm_valt_uit_aanbevelingen_gaan_door(client, monkeypatch):
+    monkeypatch.setenv("KN_LASTFM_KEY", "sleutel")
+    get_settings.cache_clear()
+
+    def kapot(url, params=None):
+        if url == bronnen.LASTFM:
+            raise bronnen.BronFout("Last.fm: HTTP 500")
+        return nep_get(url, params)
+
+    monkeypatch.setattr(bronnen, "_get", kapot)
+    client.post("/api/bibliotheek/deezer", json={"invoer": "42"})
+    wacht_op_taak()
+    werk_af(client)
+    ids = [n["id"] for n in client.get("/api/ontdek").json()["nummers"]]
+    assert 201 in ids and 205 not in ids

@@ -1,4 +1,5 @@
-"""Externe bronnen zonder sleutel: de publieke Deezer API, MusicBrainz en LRCLIB. Alles gaat via de cache in SQLite.
+"""Externe bronnen: de publieke Deezer API, MusicBrainz en LRCLIB (zonder sleutel) en Last.fm (met KN_LASTFM_KEY).
+Alles gaat via de cache in SQLite.
 
 - Deezer-metadata: 7 dagen. Preview-links zijn ondertekend en verlopen na 15 minuten (zie docs/haalbaarheid.md),
   dus `track()` haalt ze altijd vers op en de cache bewaart ze niet.
@@ -19,9 +20,11 @@ UA = "Knuckles/0.2 (persoonlijke app; https://knuckles.regoort.me)"
 DEEZER = "https://api.deezer.com"
 LRCLIB = "https://lrclib.net/api"
 MUSICBRAINZ = "https://musicbrainz.org/ws/2"
+LASTFM = "https://ws.audioscrobbler.com/2.0/"
 
-# Minimale tijd tussen twee verzoeken per bron: Deezer staat 50 per 5 s toe, MusicBrainz 1 per seconde.
-TEMPO = {DEEZER: 0.13, MUSICBRAINZ: 1.1, LRCLIB: 0.2}
+# Minimale tijd tussen twee verzoeken per bron: Deezer staat 50 per 5 s toe, MusicBrainz 1 per seconde,
+# Last.fm vraagt om niet meer dan 5 per seconde.
+TEMPO = {DEEZER: 0.13, MUSICBRAINZ: 1.1, LRCLIB: 0.2, LASTFM: 0.25}
 _laatst: dict[str, float] = {}
 _slot = threading.Lock()
 
@@ -229,6 +232,14 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", s)
 
 
+def zelfde_naam(a: str, b: str) -> bool:
+    """Zelfde artiest? Genormaliseerd vergelijken; namen zonder Latijnse letters (bv. 坂本龍一) letterlijk."""
+    na, nb = _norm(a), _norm(b)
+    if na and nb:
+        return na == nb
+    return a.casefold().strip() == b.casefold().strip() != ""
+
+
 def _lijkt(a: str, b: str) -> bool:
     na, nb = _norm(a), _norm(b)
     return bool(na and nb) and (na == nb or na.startswith(nb) or nb.startswith(na))
@@ -315,3 +326,106 @@ def _top_genres(gs: list[dict]) -> list[str]:
     gs = sorted(gs, key=lambda g: -g.get("count", 0))
     drempel = max(1, gs[0].get("count", 0) / 3)
     return [g["name"] for g in gs if g.get("count", 0) >= drempel][:6]
+
+
+# ---------- Last.fm (alleen met KN_LASTFM_KEY) ----------
+
+def lastfm_kan() -> bool:
+    from .config import get_settings
+
+    return bool(get_settings().lastfm_key)
+
+
+def _lastfm(methode: str, **params) -> dict | None:
+    """Eén Last.fm-aanroep. None als het gevraagde niet bestaat (fout 6), BronFout bij andere fouten."""
+    from .config import get_settings
+
+    sleutel = get_settings().lastfm_key
+    if not sleutel:
+        raise BronFout("Last.fm staat uit: zet KN_LASTFM_KEY in .env.")
+    try:
+        data = _get(LASTFM, {"method": methode, "api_key": sleutel, "format": "json", **params})
+    except BronFout as exc:
+        if "HTTP 403" in str(exc):
+            raise BronFout("Last.fm weigert de API-sleutel (KN_LASTFM_KEY).") from exc
+        raise
+    if isinstance(data, dict) and "error" in data:
+        if data["error"] == 6:  # gebruiker, artiest of nummer bestaat niet
+            return None
+        if data["error"] == 17:  # gebruiker heeft de luistergeschiedenis afgeschermd
+            raise BronFout("Dit Last.fm-account schermt de luistergeschiedenis af (Last.fm › Instellingen › Privacy).")
+        raise BronFout(f"Last.fm: {data.get('message', 'fout')}")
+    return data
+
+
+def _lijstje(x) -> list:
+    """Last.fm geeft één item als object en meer items als lijst."""
+    if not x:
+        return []
+    return x if isinstance(x, list) else [x]
+
+
+def lastfm_gebruiker(naam: str) -> dict | None:
+    data = _lastfm("user.getinfo", user=naam)
+    u = (data or {}).get("user")
+    return {"naam": u.get("name", naam), "scrobbles": int(u.get("playcount") or 0)} if u else None
+
+
+def _lastfm_nummer(t: dict) -> dict:
+    artiest = t.get("artist") or {}
+    album = t.get("album") or {}
+    return {
+        "titel": t.get("name", ""),
+        "artiest": artiest.get("#text") or artiest.get("name") or "",
+        "album": album.get("#text", "") if isinstance(album, dict) else "",
+        "t": int((t.get("date") or {}).get("uts") or 0) or None,
+    }
+
+
+def lastfm_scrobbles(naam: str, vanaf: int | None = None, maximum_paginas: int = 2000):
+    """Luistergeschiedenis, nieuwste eerst, per pagina van 200: levert (pagina, totaal, [nummers]).
+    Het nummer dat nu speelt (nog zonder tijdstip) slaat Last.fm zelf over in de telling; wij ook."""
+    pagina, totaal = 1, 1
+    while pagina <= min(totaal, maximum_paginas):
+        params = {"user": naam, "limit": 200, "page": pagina}
+        if vanaf:
+            params["from"] = vanaf + 1
+        data = (_lastfm("user.getrecenttracks", **params) or {}).get("recenttracks") or {}
+        totaal = int((data.get("@attr") or {}).get("totalPages") or 0)
+        nummers = [n for n in map(_lastfm_nummer, _lijstje(data.get("track"))) if n["t"] and n["titel"]]
+        yield pagina, totaal, nummers
+        pagina += 1
+
+
+def lastfm_loved(naam: str, maximum: int = 10000) -> list[dict]:
+    uit, pagina, totaal = [], 1, 1
+    while pagina <= totaal and len(uit) < maximum:
+        data = (_lastfm("user.getlovedtracks", user=naam, limit=1000, page=pagina) or {}).get("lovedtracks") or {}
+        totaal = int((data.get("@attr") or {}).get("totalPages") or 0)
+        uit += [n for n in map(_lastfm_nummer, _lijstje(data.get("track"))) if n["titel"]]
+        pagina += 1
+    return uit[:maximum]
+
+
+def lastfm_vergelijkbaar(con, artiest: str) -> list[dict]:
+    """Vergelijkbare artiesten volgens Last.fm (op luistergedrag): [{'naam', 'match' 0..1}], 14 dagen gecachet."""
+    sleutel = "lfm-verwant:" + hashlib.sha1(artiest.casefold().strip().encode()).hexdigest()
+    if (hit := db.cache_lees(con, sleutel)) is not None:
+        return hit
+    data = _lastfm("artist.getsimilar", artist=artiest, autocorrect=1, limit=30) or {}
+    uit = [{"naam": a.get("name", ""), "match": round(float(a.get("match") or 0), 4)}
+           for a in _lijstje((data.get("similarartists") or {}).get("artist")) if a.get("name")]
+    db.cache_zet(con, sleutel, uit, 14)
+    return uit
+
+
+def deezer_artiest(con, naam: str) -> dict | None:
+    """Een artiestnaam (bv. van Last.fm) naar een Deezer-artiest: {'id', 'naam'} of None. 30 dagen gecachet."""
+    sleutel = "dz-artiest-naam:" + hashlib.sha1(naam.casefold().strip().encode()).hexdigest()
+    if (hit := db.cache_lees(con, sleutel)) is not None:
+        return hit or None
+    data = _get(f"{DEEZER}/search/artist", {"q": naam, "limit": 5}) or {}
+    a = next((a for a in data.get("data", []) if zelfde_naam(a.get("name", ""), naam)), None)
+    uit = {"id": a["id"], "naam": a["name"]} if a else {}
+    db.cache_zet(con, sleutel, uit, 30)
+    return uit or None

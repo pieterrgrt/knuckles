@@ -234,6 +234,24 @@ def create_app() -> FastAPI:
             raise HTTPException(409, "Er loopt al een import.")
         return {"gestart": True, "id": uid}
 
+    @app.post("/api/bibliotheek/lastfm")
+    def bib_lastfm(body: DeezerProfiel, _: str = Depends(require_user)):
+        if not bronnen.lastfm_kan():
+            raise HTTPException(503, "Last.fm staat uit: zet KN_LASTFM_KEY in .env.")
+        naam = bibliotheek.lastfm_naam(body.invoer)
+        if not naam:
+            raise HTTPException(422, "Vul je Last.fm-gebruikersnaam of de link naar je profiel in.")
+
+        def taak(voortgang):
+            with db.verbind(s.data_dir) as con:
+                uit = bibliotheek.importeer_lastfm(con, naam, voortgang)
+                db.zet_instelling(con, "kandidaten_vuil", True)
+                return uit
+
+        if not werker.start_taak("lastfm", taak):
+            raise HTTPException(409, "Er loopt al een import.")
+        return {"gestart": True, "naam": naam}
+
     @app.post("/api/bibliotheek/export")
     async def bib_export(bestand: UploadFile = File(...), _: str = Depends(require_user)):
         inhoud = await bestand.read()

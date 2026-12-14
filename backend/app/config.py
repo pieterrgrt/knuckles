@@ -26,6 +26,7 @@ class Settings:
     kalk_url: str
     kalk_token: str
     wk_inbox_url: str
+    lastfm_key: str
 
 
 @lru_cache
@@ -46,4 +47,5 @@ def get_settings() -> Settings:
         kalk_url=e("KN_KALK_URL", "") or "https://kammer.regoort.me/api/calque/kalk/woorden",
         kalk_token=e("KN_KALK_TOKEN", ""),
         wk_inbox_url=e("KN_WK_INBOX_URL", "") or "https://kammer.regoort.me/api/inbox/import",
+        lastfm_key=e("KN_LASTFM_KEY", ""),
     )

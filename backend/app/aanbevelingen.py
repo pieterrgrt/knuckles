@@ -2,7 +2,9 @@
 
 - Zaden: artiesten in de bibliotheek, gewogen naar lijsten, favorieten en luisterbeurten (bibliotheek.gewichten);
   likes zitten via de lijst "Knuckles: likes" in de bibliotheek en tellen dus vanzelf mee.
-- Kandidaten: `artist/{id}/related` van de 25 sterkste zaden → top-3 nummers van de 60 beste nieuwe artiesten.
+- Kandidaten: `artist/{id}/related` van de 25 sterkste zaden (Deezer) plus, met KN_LASTFM_KEY, de vergelijkbare
+  artiesten volgens Last.fm (op luistergedrag, met een match-score) → top-3 nummers van de 60 beste nieuwe
+  artiesten. Noemen beide bronnen dezelfde artiest, dan telt dat op.
 - Skips: elk geskipt nummer halveert de score van die artiest.
 - Bij het opvragen komt er een bonus bij voor genres die in je profiel hoog staan, en wordt er gefilterd.
 """
@@ -10,14 +12,19 @@
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 import time
 from collections import Counter, defaultdict
 
 from . import bibliotheek, bronnen
 
+log = logging.getLogger("knuckles.aanbevelingen")
+
 ZADEN = 25
 VERWANT_PER_ZAAD = 12
+LASTFM_PER_ZAAD = 15
+LASTFM_GEWICHT = 1.0  # één Last.fm-treffer met match 1.0 weegt even zwaar als de eerste Deezer-verwant
 ARTIESTEN = 60
 PER_ARTIEST = 3
 LIKES = "knuckles:likes"
@@ -50,15 +57,38 @@ def herbereken(con) -> int:
     score: dict[int, float] = Counter()
     via: dict[int, list[str]] = defaultdict(list)
     namen: dict[int, str] = {}
+    bron: dict[int, set[str]] = defaultdict(set)
+    bekende_namen = {bronnen._norm(i["naam"]) for i in info.values()} - {""}
+    lastfm = bronnen.lastfm_kan()
+
+    def tel(a_id: int, a_naam: str, zaad: str, punten: float, waar: str) -> None:
+        score[a_id] += punten
+        if zaad not in via[a_id]:
+            via[a_id].append(zaad)
+        namen[a_id] = a_naam
+        bron[a_id].add(waar)
+
     for aid, naam, g in zaden:
         verwanten = bronnen.verwant(con, aid)
         con.commit()
         for rang, a in enumerate(verwanten[:VERWANT_PER_ZAAD]):
             if a["id"] in bekende_artiesten:
                 continue
-            score[a["id"]] += (g / max_g) / (1 + rang * 0.3)
-            via[a["id"]].append(naam)
-            namen[a["id"]] = a["naam"]
+            tel(a["id"], a["naam"], naam, (g / max_g) / (1 + rang * 0.3), "deezer")
+        if not lastfm:
+            continue
+        try:
+            for a in bronnen.lastfm_vergelijkbaar(con, naam)[:LASTFM_PER_ZAAD]:
+                if bronnen._norm(a["naam"]) in bekende_namen or a["match"] <= 0:
+                    continue
+                dz = bronnen.deezer_artiest(con, a["naam"])
+                con.commit()
+                if dz and dz["id"] not in bekende_artiesten:
+                    tel(dz["id"], dz["naam"], naam, (g / max_g) * a["match"] * LASTFM_GEWICHT, "lastfm")
+        except bronnen.BronFout as exc:  # Last.fm mag uitvallen; Deezer alleen is ook goed
+            log.warning("Last.fm voor %s: %s", naam, exc)
+            lastfm = False
+        con.commit()
     for aid, n in skips.items():
         if aid in score:
             score[aid] *= 0.5**n
@@ -73,7 +103,8 @@ def herbereken(con) -> int:
             if t["id"] in bekend or k >= PER_ARTIEST:
                 continue
             bibliotheek.bewaar_track(con, bronnen.volledig(t))
-            redenen = {"via": via[aid][:4], "zaden": {v: info_van(info, zaden, v) for v in via[aid][:4]}}
+            redenen = {"via": via[aid][:4], "zaden": {v: info_van(info, zaden, v) for v in via[aid][:4]},
+                       "bronnen": sorted(bron[aid])}
             nieuw.append((t["id"], round(s * (1 - 0.15 * k), 4), redenen))
             k += 1
     con.execute("DELETE FROM kandidaat")
@@ -116,7 +147,13 @@ def _uitleg(r: dict, genres_hit: list[str], top_genres: list[str]) -> str:
         nummers = sum(s.get("nummers", 0) for s in stats)
         meervoud = "s" if nummers != 1 else ""
         hoe = f"die je {beurten}× hoorde" if beurten else f"van wie je {nummers} nummer{meervoud} bewaarde"
-        delen.append(f"Verwant aan {namen}, {hoe}.")
+        waar = r.get("bronnen") or ["deezer"]
+        if waar == ["lastfm"]:
+            delen.append(f"Last.fm-luisteraars van {namen}, {hoe}, luisteren hier ook naar.")
+        else:
+            delen.append(f"Verwant aan {namen}, {hoe}.")
+            if "lastfm" in waar:
+                delen.append("Deezer en Last.fm noemen het allebei.")
     if genres_hit:
         g = genres_hit[0]
         plek = top_genres.index(g) + 1
