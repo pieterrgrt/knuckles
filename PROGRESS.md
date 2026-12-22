@@ -21,7 +21,7 @@ Gedaan:
   `deploy/github-workflow-test.yml`. Na `gh auth refresh -s workflow` terugzetten naar `.github/workflows/test.yml`,
   pushen, en als CI groen is `sudo autodeploy-aan knuckles` (regel eerst toevoegen aan `/etc/autodeploy.conf`:
   `#knuckles|/home/claude/repos/knuckles|pieterrgrt/knuckles|http://127.0.0.1:8094/health`).
-- App-iconen gegenereerd met `scripts/iconen.py` (Chicago-blauw, plaat, rood label met ster).
+- App-iconen: `frontend/static/icon.svg` (house: een huis met de gevel als plaat); PNG's met `scripts/iconen.py`.
 
 ## Taal en DJ'en (1 november 2026, middag)
 
